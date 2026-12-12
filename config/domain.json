@@ -308,10 +308,24 @@
     },
     {
       "category": "Databases",
-      "subTag": "Oracle / DB",
-      "name": "Oracle Database Blog",
+      "subTag": "Oracle DB Upgrades",
+      "name": "Mike Dietrich",
+      "type": "Independent",
+      "url": "https://mikedietrichde.com/feed/"
+    },
+    {
+      "category": "Databases",
+      "subTag": "Oracle DB",
+      "name": "ORACLE-BASE",
+      "type": "Independent",
+      "url": "https://oracle-base.com/blog/feed/"
+    },
+    {
+      "category": "Databases",
+      "subTag": "MongoDB",
+      "name": "MongoDB Blog",
       "type": "Vendor",
-      "url": "https://blogs.oracle.com/database/rss"
+      "url": "https://www.mongodb.com/blog/rss"
     },
     {
       "category": "Cloud",
@@ -346,7 +360,21 @@
       "subTag": "NGINX",
       "name": "NGINX Blog",
       "type": "Vendor",
-      "url": "https://www.f5.com/company/blog/nginx/feed"
+      "url": "https://blog.nginx.org/feed"
+    },
+    {
+      "category": "Middleware",
+      "subTag": "WebLogic",
+      "name": "WebLogic Kubernetes Operator",
+      "type": "Vendor",
+      "url": "https://github.com/oracle/weblogic-kubernetes-operator/releases.atom"
+    },
+    {
+      "category": "Middleware",
+      "subTag": "Java Platform",
+      "name": "Inside Java",
+      "type": "Vendor",
+      "url": "https://inside.java/feed.xml"
     },
     {
       "category": "Middleware",
@@ -413,10 +441,10 @@
     },
     {
       "category": "Datacenter",
-      "subTag": "Power & Cooling",
-      "name": "Data Center Frontier",
+      "subTag": "DC Operations",
+      "name": "Data Center Knowledge",
       "type": "Independent",
-      "url": "https://www.datacenterfrontier.com/feed/"
+      "url": "https://www.datacenterknowledge.com/rss.xml"
     },
     {
       "category": "Storage",
@@ -458,7 +486,7 @@
       "subTag": "OpenTofu",
       "name": "OpenTofu Blog",
       "type": "Vendor",
-      "url": "https://opentofu.org/blog/feed.xml"
+      "url": "https://opentofu.org/blog/rss.xml"
     },
     {
       "category": "Automation/IaC",
