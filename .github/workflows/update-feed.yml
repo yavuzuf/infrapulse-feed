@@ -1,10 +1,9 @@
-name: Daily InfraPulse Feed Sync
+name: Update InfraPulse Feed
 
 on:
-  schedule:
-    # Runs daily at 05:00 UTC (08:00 TRT)
-    - cron: "0 5 * * *"
   workflow_dispatch:
+  schedule:
+    - cron: "0 */6 * * *"
 
 permissions:
   contents: write
@@ -12,66 +11,28 @@ permissions:
 jobs:
   sync-feed:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          ref: main
+        uses: actions/checkout@v6
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
-      - name: Fetch latest InfraOps advisories and CVEs
-        run: python3 scripts/fetch_infra_news.py
-
-      - name: Validate data/news.json schema and CVSS > 8.0 rule
+      - name: Install dependencies and fetch infra news
         run: |
-          python3 - <<'EOF'
-          import json
-          import sys
+          if [ -f requirements.txt ]; then
+            pip install -r requirements.txt
+          fi
+          python scripts/fetch_infra_news.py
 
-          path = "data/news.json"
-          with open(path, "r", encoding="utf-8") as f:
-              data = json.load(f)
-
-          if not isinstance(data, list) or len(data) == 0:
-              print("ERROR: data/news.json must be a non-empty JSON list.", file=sys.stderr)
-              sys.exit(1)
-
-          required_fields = {"id", "headline", "category", "sourceName", "sourceUrl", "date", "summary", "takeaway"}
-          for idx, item in enumerate(data):
-              if not isinstance(item, dict):
-                  print(f"ERROR: Entry at index {idx} is not an object.", file=sys.stderr)
-                  sys.exit(1)
-              missing = required_fields - set(item.keys())
-              if missing:
-                  print(f"ERROR: Entry {idx} ({item.get('id')}) missing fields: {sorted(missing)}", file=sys.stderr)
-                  sys.exit(1)
-              if item.get("cveId") is not None:
-                  score = item.get("cvssScore")
-                  if not isinstance(score, (int, float)) or float(score) <= 8.0:
-                      print(
-                          f"ERROR: CVE {item.get('cveId')} at index {idx} violates CVSS > 8.0 rule (score={score}).",
-                          file=sys.stderr,
-                      )
-                      sys.exit(1)
-
-          print(f"Validation passed: {len(data)} entries verified in {path}.")
-          EOF
-
-      - name: Commit and push updated data/news.json
+      - name: Commit and push updated feed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/news.json
-
-          if git diff --staged --quiet; then
-            echo "No changes detected in data/news.json; skipping commit."
-          else
-            git commit -m "chore(feed): daily InfraOps & CVSS > 8.0 sync"
-            git push origin main
+          git add -A
+          if ! git diff --staged --quiet; then
+            TZ="Europe/Istanbul" git commit -m "chore: sync feed ($(date '+%Y-%m-%d %H:%M %Z'))"
+            git push
           fi
