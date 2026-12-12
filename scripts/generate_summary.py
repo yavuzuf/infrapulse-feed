@@ -17,7 +17,7 @@ import urllib.request
 
 NEWS_PATH = "data/news.json"
 SUMMARY_PATH = "data/summary.json"
-DEFAULT_MODEL = "gemini-2.5-flash"
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
 API_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
 MAX_CANDIDATES = 40
