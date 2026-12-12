@@ -201,6 +201,31 @@ def build_kev_advisories(kev_map: dict, limit: int = 8) -> list:
     return items
 
 
+_RELEASE_VERB = re.compile(
+    r"\b(releas\w*|generally available|general availability|\bGA\b|launch\w*|ships?|shipped|"
+    r"now available|announc\w*|introduc\w*|unveil\w*)\b", re.I)
+_VERSION = re.compile(r"\b(v|version\s+)?\d+\.\d+(\.\d+)?\b|\b(v|version\s+)\d+\b", re.I)
+_MAJOR_PHRASE = re.compile(r"\b(major release|general availability|generally available|\bGA\b)\b", re.I)
+_FEATURE_HINT = re.compile(
+    r"\b(support for|adds?|new feature|update[sd]?|improv\w*|enhanc\w*|preview|beta|patch)\b", re.I)
+
+
+def classify_impact(headline: str, summary: str, source_type: str) -> str:
+    """Impact level for non-CVE items: Major Release, Feature Update or Industry Trend."""
+    title = headline or ""
+    text = f"{title} {summary or ''}"
+    # Major Release: a release/launch verb plus a version number in the headline, or an explicit GA/major phrase.
+    if (_RELEASE_VERB.search(title) and _VERSION.search(title)) or _MAJOR_PHRASE.search(title):
+        return "Major Release"
+    # Vendor engineering posts are product updates by default.
+    if source_type == "Vendor":
+        return "Feature Update"
+    # Independent coverage: product news stays Feature Update, everything else is an industry trend.
+    if _RELEASE_VERB.search(title) and _FEATURE_HINT.search(text):
+        return "Feature Update"
+    return "Industry Trend"
+
+
 def parse_rss_items(category: str, sub_tag: str, source_name: str, source_type: str, url: str) -> list:
     items = []
     try:
@@ -243,7 +268,7 @@ def parse_rss_items(category: str, sub_tag: str, source_name: str, source_type: 
                     "sourceName": source_name,
                     "sourceType": source_type,
                     "sourceUrl": link,
-                    "severity": "Feature Update",
+                    "severity": classify_impact(title, summary, source_type),
                     "date": datetime.date.today().isoformat(),
                     "summary": summary or f"Recent engineering update from {source_name} in {category}.",
                     "takeaway": f"Review {source_name} details and validate operational impact in staging before production rollout.",
@@ -291,6 +316,10 @@ def main():
         cvss_score = item.get("cvssScore")
         if cve_id and not (isinstance(cvss_score, (int, float)) and float(cvss_score) > 8.0):
             continue
+
+        # Re-tag archived news items so older entries pick up the current impact rules
+        if not cve_id:
+            item["severity"] = classify_impact(item.get("headline", ""), item.get("summary", ""), item.get("sourceType", ""))
 
         # Refresh KEV flag against live CISA KEV catalog
         if cve_id and cve_id.upper() in kev_map:
