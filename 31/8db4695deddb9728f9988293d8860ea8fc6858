@@ -1,0 +1,21 @@
+tests/test_summary.py
+  s_0ee992c01effdd::t_cfd7157346b8e2 27-39,43,46,48,50,55,60-65,68-81,84,87-88,90,92,94,97-99
+scripts/generate_summary.py
+  s_0ee992c01effdd::t_dadeee3bb327ca 24-29,34-36,49-50,85,88-95,111-112,174-181
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "318db4695deddb9728f9988293d8860ea8fc6858",
+  "prompts": {},
+  "sessions": {
+    "s_0ee992c01effdd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "12ee7ac5-8293-486c-af73-2009c0d074b0",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "UFUK YAVUZ <TCUYAVUZ@turkcell.entp.tgc>"
+    }
+  }
+}
