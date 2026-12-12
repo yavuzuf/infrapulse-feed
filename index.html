@@ -161,6 +161,9 @@
       </div>
     </section>
 
+    <!-- Impact Level Breakdown -->
+    <section aria-label="Impact level breakdown" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5" id="impactStrip"></section>
+
     <!-- Controls & Filtering Bar -->
     <section class="rounded-xl bg-slate-900/90 border border-slate-800 p-4 space-y-4">
       <!-- Domain Category Tabs (All 14 Disciplines) -->
@@ -475,7 +478,7 @@
       }).join('');
     }
 
-    function getFilteredItems() {
+    function getFilteredItems(ignoreSeverity = false) {
       return newsData.filter(item => {
         if (item.cveId && !(typeof item.cvssScore === 'number' && item.cvssScore > 8.0)) {
           return false;
@@ -483,7 +486,7 @@
         if (state.cvssOnly && !(item.cveId && item.cvssScore > 8.0)) return false;
         if (state.watchlistOnly && !state.watchlist.includes(item.id)) return false;
         if (state.category !== 'All' && item.category !== state.category) return false;
-        if (state.severity !== 'All' && item.severity !== state.severity) return false;
+        if (!ignoreSeverity && state.severity !== 'All' && item.severity !== state.severity) return false;
         if (state.sourceType !== 'All' && item.sourceType !== state.sourceType) return false;
 
         if (state.dateRange !== 'All') {
@@ -507,6 +510,34 @@
       });
     }
 
+    const impactCardStyles = {
+      'Critical Patch': { hint: 'CVSS > 8.0', text: 'text-rose-300', num: 'text-rose-400', border: 'border-rose-950/80', active: 'border-rose-400 ring-1 ring-rose-400/60 bg-rose-950/40' },
+      'Major Release':  { hint: 'New versions', text: 'text-indigo-300', num: 'text-indigo-400', border: 'border-indigo-950/70', active: 'border-indigo-400 ring-1 ring-indigo-400/60 bg-indigo-950/40' },
+      'Feature Update': { hint: 'New capabilities', text: 'text-emerald-300', num: 'text-emerald-400', border: 'border-emerald-950/70', active: 'border-emerald-400 ring-1 ring-emerald-400/60 bg-emerald-950/40' },
+      'Industry Trend': { hint: 'Market signals', text: 'text-slate-300', num: 'text-slate-200', border: 'border-slate-800', active: 'border-slate-300 ring-1 ring-slate-300/50 bg-slate-800/60' }
+    };
+
+    // Counts honour every active filter except the impact level itself, so the cards show the full breakdown.
+    function renderImpactStrip() {
+      const counts = {};
+      getFilteredItems(true).forEach(i => { counts[i.severity] = (counts[i.severity] || 0) + 1; });
+      document.getElementById('impactStrip').innerHTML = Object.entries(impactCardStyles).map(([key, st]) => {
+        const isActive = state.severity === key;
+        return `<button type="button" onclick="setSeverity('${key}')" aria-pressed="${isActive}"
+          class="text-left rounded-xl border p-4 transition hover:bg-slate-800/70 ${isActive ? st.active : 'bg-slate-900/85 ' + st.border}">
+          <p class="text-xs font-medium ${st.text} uppercase tracking-wider">${key}</p>
+          <p class="text-2xl font-bold ${st.num} font-mono mt-1">${counts[key] || 0}</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">${st.hint}</p>
+        </button>`;
+      }).join('');
+    }
+
+    function setSeverity(sev) {
+      state.severity = state.severity === sev ? 'All' : sev;
+      document.getElementById('severityFilter').value = state.severity;
+      renderDashboard();
+    }
+
     function renderDashboard() {
       const loadingEl = document.getElementById('loadingState');
       const grid = document.getElementById('newsGrid');
@@ -527,6 +558,7 @@
       document.getElementById('metricKev').textContent = filtered.filter(i => i.isKev).length;
       document.getElementById('metricReleases').textContent = filtered.filter(i => i.severity === 'Major Release').length;
       document.getElementById('watchlistCountBadge').textContent = state.watchlist.length;
+      renderImpactStrip();
 
       const cvssBtn = document.getElementById('cvssOnlyBtn');
       cvssBtn.className = state.cvssOnly
