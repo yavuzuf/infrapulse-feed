@@ -317,7 +317,7 @@
     "sourceName": "The New Stack",
     "sourceType": "Independent",
     "sourceUrl": "https://thenewstack.io/kubernetes-ai-agent-approvals/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "The Kubernetes dashboard is green. The customer record is gone. For a CTO running AI agents in production, the question The post What keeps CTOs up at night? An AI agent’s next move. appeared first on The New Stack .",
     "takeaway": "Review The New Stack details and validate operational impact in staging before production rollout."
@@ -334,7 +334,7 @@
     "sourceName": "The New Stack",
     "sourceType": "Independent",
     "sourceUrl": "https://thenewstack.io/eks-kubernetes-ai-agents/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Jesse Butler has been to about 10 KubeCons, by his count. He still likes seeing how many hands go up The post “I love boring software.” An Amazon EKS veteran makes the case for Kubernetes appeared first on The New Stack .",
     "takeaway": "Review The New Stack details and validate operational impact in staging before production rollout."
@@ -351,7 +351,7 @@
     "sourceName": "The New Stack",
     "sourceType": "Independent",
     "sourceUrl": "https://thenewstack.io/edb-altinity-postgres-clickhouse-kubecon/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "An AI agent can help a developer build a dashboard in an afternoon. The database behind it still has to The post What EDB and Altinity want to make boring about AI databases appeared first on The New Stack .",
     "takeaway": "Review The New Stack details and validate operational impact in staging before production rollout."
@@ -368,7 +368,7 @@
     "sourceName": "The New Stack",
     "sourceType": "Independent",
     "sourceUrl": "https://thenewstack.io/kubernetes-workload-portability-vmware/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "A major airline wanted developers to have the same experience deploying to Amazon EKS in the cloud and to VMware&#8217;s The post Bridging the hybrid gap: How Broadcom and Kubernetes are tackling workload portability appeared first on The New Stack .",
     "takeaway": "Review The New Stack details and validate operational impact in staging before production rollout."
@@ -385,7 +385,7 @@
     "sourceName": "The New Stack",
     "sourceType": "Independent",
     "sourceUrl": "https://thenewstack.io/nextlm-restricts-nemotron-ranking/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "When NextLM tried replacing its existing prospect ranker with Nvidia&#8217;s Nemotron 3.5 Super VL, ranking performance deteriorated. Rather than abandoning The post NextLM switched to a bigger Nvidia AI model — and performance got worse appeared first on The New Stack .",
     "takeaway": "Review The New Stack details and validate operational impact in staging before production rollout."
@@ -402,7 +402,7 @@
     "sourceName": "The New Stack",
     "sourceType": "Independent",
     "sourceUrl": "https://thenewstack.io/openai-gpt-6-3-astra/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "OpenAI on Friday launched GPT-6.3 Astra, the latest version in its flagship Astra model series. The new model, OpenAI says, The post OpenAI&#8217;s new GPT-6.3 Astra can code for a day straight appeared first on The New Stack .",
     "takeaway": "Review The New Stack details and validate operational impact in staging before production rollout."
@@ -419,7 +419,7 @@
     "sourceName": "The New Stack",
     "sourceType": "Independent",
     "sourceUrl": "https://thenewstack.io/trace-act-chinese-open-weight/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "A new bill introduced in Congress would require anyone who wants to download some open-weight LLMs to provide their name, The post The TRACE Act aims at Chinese hackers. It would hit cheap open-weight AI. appeared first on The New Stack .",
     "takeaway": "Review The New Stack details and validate operational impact in staging before production rollout."
@@ -436,7 +436,7 @@
     "sourceName": "The New Stack",
     "sourceType": "Independent",
     "sourceUrl": "https://thenewstack.io/cloudflare-infire-inference-engine/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "When Cloudflare revealed back in August 2025 that it had developed its own AI inference engine, Infire, the company was The post “A generation behind”: Cloudflare open-sources its in-house inference engine, but won&#8217;t use it for new models appeared first on The New Stack .",
     "takeaway": "Review The New Stack details and validate operational impact in staging before production rollout."
@@ -453,7 +453,7 @@
     "sourceName": "ServeTheHome",
     "sourceType": "Independent",
     "sourceUrl": "https://www.servethehome.com/building-a-dual-intel-arc-pro-b70-64gb-local-ai-machine-on-a-budget/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "We build a dual Intel Arc Pro B70 machine at the Micro Center grand opening in Austin, Texas and show you the system The post Building a Dual Intel Arc Pro B70 64GB Local AI Machine on a Budget appeared first on ServeTheHome .",
     "takeaway": "Review ServeTheHome details and validate operational impact in staging before production rollout."
@@ -470,7 +470,7 @@
     "sourceName": "ServeTheHome",
     "sourceType": "Independent",
     "sourceUrl": "https://www.servethehome.com/intel-arc-pro-b70-review-fighting-for-workstation-inference/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Today we are taking a loot at Intel's top workstation video card for graphics and AI inference, the Arc Pro B70. With 32GB of VRAM and a hefty Battlemage GPU at its core, this is Intel's fastest AI inference card yet The post Intel Arc Pro B70 Review: Fighting For Workstation Inference appeared first on ServeTheHome .",
     "takeaway": "Review ServeTheHome details and validate operational impact in staging before production rollout."
@@ -487,7 +487,7 @@
     "sourceName": "ServeTheHome",
     "sourceType": "Independent",
     "sourceUrl": "https://www.servethehome.com/dell-xps-16-creator-edition-laptop-review/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Today we are looking at the NVIDIA RTX Spark version of Dell's flagship prosumer laptop, the XPS 16 Creator Edition. With NVIDIA's new silicon at its heart, the Creator Edition is positioned as Dell's most powerful and most premium XPS laptop The post Dell XPS 16 Creator Edition Review: NVIDIA Adds a Spark to Dell&#821",
     "takeaway": "Review ServeTheHome details and validate operational impact in staging before production rollout."
@@ -504,7 +504,7 @@
     "sourceName": "ServeTheHome",
     "sourceType": "Independent",
     "sourceUrl": "https://www.servethehome.com/marvell-is-now-selling-its-own-active-electrical-cables/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Marvell is now selling its own branded Active Electrical Cables or AECs along with a 2W linear equalizer that can extend copper range further The post Marvell is Now Selling Its Own Active Electrical Cables appeared first on ServeTheHome .",
     "takeaway": "Review ServeTheHome details and validate operational impact in staging before production rollout."
@@ -521,7 +521,7 @@
     "sourceName": "The Register",
     "sourceType": "Independent",
     "sourceUrl": "https://www.theregister.com/patches/2026/12/10/cisco-secure-email-gateway-remote-code-execution-vuln-under-active-exploit-says-cisa/5315861",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "No workaround is available, but a patch is",
     "takeaway": "Review The Register details and validate operational impact in staging before production rollout."
@@ -538,7 +538,7 @@
     "sourceName": "The Register",
     "sourceType": "Independent",
     "sourceUrl": "https://www.theregister.com/public-sector/2026/12/10/uk-public-sectors-annual-microsoft-bill-tops-2b/5315526",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Spending through discount deals rises 64% since 2020/21, despite expectations it would remain stable",
     "takeaway": "Review The Register details and validate operational impact in staging before production rollout."
@@ -555,7 +555,7 @@
     "sourceName": "The Register",
     "sourceType": "Independent",
     "sourceUrl": "https://www.theregister.com/software/2026/12/08/libreoffice-downloads-and-donations-surge-as-europe-grows-wary-of-us-tech/5315394",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Maybe threats, tariffs, and capricious policies aren't great for business",
     "takeaway": "Review The Register details and validate operational impact in staging before production rollout."
@@ -572,7 +572,7 @@
     "sourceName": "The Register",
     "sourceType": "Independent",
     "sourceUrl": "https://www.theregister.com/databases/2026/12/08/sqlite-3550-ends-the-databases-entirely-human-written-run/5315367",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Creator turns to coding assistants as AI-generated bug reports swamp small team",
     "takeaway": "Review The Register details and validate operational impact in staging before production rollout."
@@ -589,7 +589,7 @@
     "sourceName": "BleepingComputer",
     "sourceType": "Independent",
     "sourceUrl": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Irish airline Ryanair has disclosed that a data breach at its third-party payment service provider, APEXX, exposed the personal information of approximately 500,000 passengers. [...]",
     "takeaway": "Review BleepingComputer details and validate operational impact in staging before production rollout."
@@ -606,7 +606,7 @@
     "sourceName": "BleepingComputer",
     "sourceType": "Independent",
     "sourceUrl": "https://www.bleepingcomputer.com/news/technology/logitech-harmony-cloud-outage-leaves-tv-remotes-unusable-for-days/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Logitech Harmony users have been experiencing a widespread cloud service outage since December 9, leaving many unable to use their universal remotes to control TVs, home theater systems, and other devices. [...]",
     "takeaway": "Review BleepingComputer details and validate operational impact in staging before production rollout."
@@ -623,7 +623,7 @@
     "sourceName": "BleepingComputer",
     "sourceType": "Independent",
     "sourceUrl": "https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "The Ministry of the Interior in Czechia has taken its IT systems offline as a precaution after a cyberattack described as \"very serious and powerful.\" [...]",
     "takeaway": "Review BleepingComputer details and validate operational impact in staging before production rollout."
@@ -640,7 +640,7 @@
     "sourceName": "BleepingComputer",
     "sourceType": "Independent",
     "sourceUrl": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Multiple critical vulnerabilities in orjson, a popular Python library for processing JSON data, remain unpatched, and attackers could exploit them to escalate privileges, access sensitive information, and execute arbitrary code. [...]",
     "takeaway": "Review BleepingComputer details and validate operational impact in staging before production rollout."
@@ -657,7 +657,7 @@
     "sourceName": "The Hacker News",
     "sourceType": "Independent",
     "sourceUrl": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Threat actors have been observed exploiting a critical security flaw in Vite, a frontend build tool and development server, to deliver a Rust-based shellcode loader designed to deploy the Havoc command-and-control (C2) framework on compromised hosts. The vulnerability in question is CVE-2026-140097 (CVSS score: 9.1), a",
     "takeaway": "Review The Hacker News details and validate operational impact in staging before production rollout."
@@ -674,7 +674,7 @@
     "sourceName": "The Hacker News",
     "sourceType": "Independent",
     "sourceUrl": "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Threat actors have been observed probing for a newly patched Microsoft HTTP.sys vulnerability called IIS2Bleed, according to Previdian. The threat intelligence firm said it detected activity targeting CVE-2026-145705 (CVSS score: 7.5) against its decoy honeypots. The vulnerability is a high-severity out-of-bounds read ",
     "takeaway": "Review The Hacker News details and validate operational impact in staging before production rollout."
@@ -691,7 +691,7 @@
     "sourceName": "The Hacker News",
     "sourceType": "Independent",
     "sourceUrl": "https://thehackernews.com/2026/12/inside-pentera-apps-how-ai-agent.html",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Everything looked right. A television was listed at $599.99, the shopping cart showed the correct price, and checkout worked the way it should. But an AI agent testing the retail site challenged whether checkout would accept a different price supplied by the customer. It placed an order for 1 cent, and the store confir",
     "takeaway": "Review The Hacker News details and validate operational impact in staging before production rollout."
@@ -708,7 +708,7 @@
     "sourceName": "The Hacker News",
     "sourceType": "Independent",
     "sourceUrl": "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "The May supply chain attack on GitHub exposed information that some of its enterprise customers had supplied to the company. The theft is now put at about 4,300 internal repositories, around 500 more than first reported. Affected customers were notified yesterday, when the Microsoft-owned developer platform published t",
     "takeaway": "Review The Hacker News details and validate operational impact in staging before production rollout."
@@ -793,7 +793,7 @@
     "sourceName": "Ars Technica",
     "sourceType": "Independent",
     "sourceUrl": "https://arstechnica.com/information-technology/2026/12/vmware-now-requires-entitlement-verified-logins-to-access-support-articles/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "This will boost \"platform security,\" Broadcom tells Ars.",
     "takeaway": "Review Ars Technica details and validate operational impact in staging before production rollout."
@@ -810,7 +810,7 @@
     "sourceName": "Ars Technica",
     "sourceType": "Independent",
     "sourceUrl": "https://arstechnica.com/security/2026/12/critical-windows-vulnerability-is-under-mass-exploitation-by-dozens-of-adversaries/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Thousands of organizations have already been hit by NemesIIS exploits. Many may not know it.",
     "takeaway": "Review Ars Technica details and validate operational impact in staging before production rollout."
@@ -827,7 +827,7 @@
     "sourceName": "Ars Technica",
     "sourceType": "Independent",
     "sourceUrl": "https://arstechnica.com/information-technology/2026/12/backblaze-customer-found-a-tracking-pixel-that-sent-user-file-names-to-linkedin/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Backblaze accidentally added a Facebook pixel to some website pages in 2021, too.",
     "takeaway": "Review Ars Technica details and validate operational impact in staging before production rollout."
@@ -844,7 +844,7 @@
     "sourceName": "Ars Technica",
     "sourceType": "Independent",
     "sourceUrl": "https://arstechnica.com/security/2026/12/msft-president-says-ai-models-converse-using-language-humans-dont-understand/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Executive floats pre-release testing or halting of models \"deemed too dangerous.\"",
     "takeaway": "Review Ars Technica details and validate operational impact in staging before production rollout."
@@ -861,7 +861,7 @@
     "sourceName": "The New Stack AI",
     "sourceType": "Independent",
     "sourceUrl": "https://thenewstack.io/openai-gpt-6-3-astra/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "OpenAI on Friday launched GPT-6.3 Astra, the latest version in its flagship Astra model series. The new model, OpenAI says, The post OpenAI&#8217;s new GPT-6.3 Astra can code for a day straight appeared first on The New Stack .",
     "takeaway": "Review The New Stack AI details and validate operational impact in staging before production rollout."
@@ -878,7 +878,7 @@
     "sourceName": "The New Stack AI",
     "sourceType": "Independent",
     "sourceUrl": "https://thenewstack.io/trace-act-chinese-open-weight/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "A new bill introduced in Congress would require anyone who wants to download some open-weight LLMs to provide their name, The post The TRACE Act aims at Chinese hackers. It would hit cheap open-weight AI. appeared first on The New Stack .",
     "takeaway": "Review The New Stack AI details and validate operational impact in staging before production rollout."
@@ -895,7 +895,7 @@
     "sourceName": "The New Stack AI",
     "sourceType": "Independent",
     "sourceUrl": "https://thenewstack.io/cloudflare-infire-inference-engine/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "When Cloudflare revealed back in August 2025 that it had developed its own AI inference engine, Infire, the company was The post “A generation behind”: Cloudflare open-sources its in-house inference engine, but won&#8217;t use it for new models appeared first on The New Stack .",
     "takeaway": "Review The New Stack AI details and validate operational impact in staging before production rollout."
@@ -912,7 +912,7 @@
     "sourceName": "The New Stack AI",
     "sourceType": "Independent",
     "sourceUrl": "https://thenewstack.io/vercel-us-inference-chinese-models/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "One of the recurring themes in the AI industry in 2026 has been the growing competition between open-weight models from The post &#8220;96 cents of every dollar&#8221;: US inference providers cash in on China&#8217;s open-weight boom appeared first on The New Stack .",
     "takeaway": "Review The New Stack AI details and validate operational impact in staging before production rollout."
@@ -929,7 +929,7 @@
     "sourceName": "Data Center Dynamics",
     "sourceType": "Independent",
     "sourceUrl": "https://www.datacenterdynamics.com/en/news/sea-gets-approval-for-40mw-data-center-in-singapore/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Will be located in Jurong Island Data Center Park",
     "takeaway": "Review Data Center Dynamics details and validate operational impact in staging before production rollout."
@@ -946,7 +946,7 @@
     "sourceName": "Data Center Dynamics",
     "sourceType": "Independent",
     "sourceUrl": "https://www.datacenterdynamics.com/en/news/data-center-project-in-re%C8%99i%C8%9Ba-romania-canceled/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "The development in western Romania failed to secure the requisite power, fiber, and water network connections",
     "takeaway": "Review Data Center Dynamics details and validate operational impact in staging before production rollout."
@@ -963,7 +963,7 @@
     "sourceName": "Data Center Dynamics",
     "sourceType": "Independent",
     "sourceUrl": "https://www.datacenterdynamics.com/en/news/coreweave-plans-1925mw-data-center-in-indiantown-florida/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Company is joining Fontainebleau Digital and Warfield 18 LLC as development partners",
     "takeaway": "Review Data Center Dynamics details and validate operational impact in staging before production rollout."
@@ -980,7 +980,7 @@
     "sourceName": "Data Center Dynamics",
     "sourceType": "Independent",
     "sourceUrl": "https://www.datacenterdynamics.com/en/news/ercot-projects-texas-power-demand-could-double-by-2032-driven-by-data-centers/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Disqualifies 18 proposed projects as part of data center audit",
     "takeaway": "Review Data Center Dynamics details and validate operational impact in staging before production rollout."
@@ -997,7 +997,7 @@
     "sourceName": "Blocks & Files",
     "sourceType": "Independent",
     "sourceUrl": "https://www.blocksandfiles.com/flash/2026/12/11/idc-says-enterprise-storage-is-booming-atop-an-ai-surge/5316121",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Recent engineering update from Blocks & Files in Storage.",
     "takeaway": "Review Blocks & Files details and validate operational impact in staging before production rollout."
@@ -1031,7 +1031,7 @@
     "sourceName": "Blocks & Files",
     "sourceType": "Independent",
     "sourceUrl": "https://www.blocksandfiles.com/security/2026/12/11/ctera-harvest-now-decrypt-later-is-not-fud/5316017",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Recent engineering update from Blocks & Files in Storage.",
     "takeaway": "Review Blocks & Files details and validate operational impact in staging before production rollout."
@@ -1048,7 +1048,7 @@
     "sourceName": "Blocks & Files",
     "sourceType": "Independent",
     "sourceUrl": "https://www.blocksandfiles.com/data-protection/2026/12/11/versitys-computational-archiving-product/5315808",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Recent engineering update from Blocks & Files in Storage.",
     "takeaway": "Review Blocks & Files details and validate operational impact in staging before production rollout."
@@ -1065,7 +1065,7 @@
     "sourceName": "Packet Pushers",
     "sourceType": "Independent",
     "sourceUrl": "https://packetpushers.net/podcasts/heavy-networking/hn854-how-hpe-networking-is-extending-agentic-ai-across-its-portfolio-sponsored/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "In this sponsored episode, Sunalini Sankhavaram, VP of Product Management for Agentic AIOps at HPE, joins Ethan and Drew to explore how self-driving networks and AI autonomy operate across wireless, wired, and WAN infrastructures. Sunalini discusses the transition from traditional machine learning to agentic AI operati",
     "takeaway": "Review Packet Pushers details and validate operational impact in staging before production rollout."
@@ -1082,7 +1082,7 @@
     "sourceName": "Packet Pushers",
     "sourceType": "Independent",
     "sourceUrl": "https://packetpushers.net/podcasts/total-network-operations/tno081-realities-of-modern-data-center-development/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Scott Robohn and guest Dan Golding explore the complex realities of modern data center development. They cover critical infrastructure challenges, including the massive demand for reliable power and non-single point of failure fiber routes. They also examine the role of small modular nuclear reactors in powering future",
     "takeaway": "Review Packet Pushers details and validate operational impact in staging before production rollout."
@@ -1099,7 +1099,7 @@
     "sourceName": "Packet Pushers",
     "sourceType": "Independent",
     "sourceUrl": "https://packetpushers.net/podcasts/life-in-uptime/liu028-joe-stillions-building-a-career-at-19/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Joe Stillions shares his remarkable journey from acting as his elementary school&#8217;s help desk in third grade to becoming a lead engineer and architect at age 19. Together with Alexis and Kevin, Joe delves into passing the CCNA at 15, leading large scale Zscaler and Zero Trust deployments, and navigating the experi",
     "takeaway": "Review Packet Pushers details and validate operational impact in staging before production rollout."
@@ -1116,7 +1116,7 @@
     "sourceName": "Packet Pushers",
     "sourceType": "Independent",
     "sourceUrl": "https://packetpushers.net/podcasts/network-automation-nerds/nan141-open-data-center-network-automation-framework/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Mark Prosser joins Eric Chou to share his transition from traditional network operations to automation and the principles behind the “Digital Plumber” mindset. They discuss open network automation frameworks, how modern data center architectures are changing to support HPC and AI demands, and the importance of regional",
     "takeaway": "Review Packet Pushers details and validate operational impact in staging before production rollout."
@@ -1269,7 +1269,7 @@
     "sourceName": "StorageNewsletter",
     "sourceType": "Independent",
     "sourceUrl": "https://www.storagenewsletter.com/2026/12/11/eon-raises-250m-to-expand-the-autonomous-data-foundation-for-the-ai-era/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Blog written by Ofir Ehrlich, CEO and co-founder, Eon, published Dec. 1, 2026 Today, we&#8217;re announcing that Eon has raised $250 million at a $7 billion valuation. In this past year, our ARR has grown more than 10x. We&#8217;ve also launched new products including Eon Yukon and Eon Era that significantly expand the",
     "takeaway": "Review StorageNewsletter details and validate operational impact in staging before production rollout."
@@ -1286,7 +1286,7 @@
     "sourceName": "StorageNewsletter",
     "sourceType": "Independent",
     "sourceUrl": "https://www.storagenewsletter.com/2026/12/11/liftra-modernises-global-file-synchronisation-without-a-disruptive-infrastructure-refresh/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Peer Software, a specialist of enterprise file services and data management solutions, announced that Danish engineering company Liftra has avoided a costly and disruptive storage infrastructure upgrade by deploying PeerGFS, a solution that enables real-time file replication and synchronisation across distributed envir",
     "takeaway": "Review StorageNewsletter details and validate operational impact in staging before production rollout."
@@ -1303,7 +1303,7 @@
     "sourceName": "StorageNewsletter",
     "sourceType": "Independent",
     "sourceUrl": "https://www.storagenewsletter.com/2026/12/11/ctera-brings-hybrid-pqc-protection-to-enterprise-file-data-in-transit-as-nsa-urges-immediate-post-quantum-transition/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "CTERA, a reference in intelligent data management and cyber storage, announced post-quantum cryptography (PQC) support in the CTERA Intelligent Data Platform.The announcement follows the National Security Agency&#8217;s December 2 advisory, which urges owners, operators and vendors of national security systems to speed",
     "takeaway": "Review StorageNewsletter details and validate operational impact in staging before production rollout."
@@ -1320,7 +1320,7 @@
     "sourceName": "StorageNewsletter",
     "sourceType": "Independent",
     "sourceUrl": "https://www.storagenewsletter.com/2026/12/11/lightbits-labs-opens-limited-time-free-trial-of-inferra-with-singlecommand-deploymentfor-instant-ai-inference-acceleration/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Lightbits Labs, inventor of the NVMe over TCP storage protocol and Inferra, an intelligent KV cache orchestration engine for AI acceleration, announced a limited-time opportunity for qualified organizations to evaluate Inferra at no cost.Through January 31, 2027, organizations can register for a full-featured software ",
     "takeaway": "Review StorageNewsletter details and validate operational impact in staging before production rollout."
@@ -1337,7 +1337,7 @@
     "sourceName": "The New Stack DevOps",
     "sourceType": "Independent",
     "sourceUrl": "https://thenewstack.io/curated-hardened-container-images/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Modern software security has a scale problem, in addition to a visibility problem. Organizations today scan container images and find The post Why curated and hardened container images must be part of the software supply chain appeared first on The New Stack .",
     "takeaway": "Review The New Stack DevOps details and validate operational impact in staging before production rollout."
@@ -1354,7 +1354,7 @@
     "sourceName": "The New Stack DevOps",
     "sourceType": "Independent",
     "sourceUrl": "https://thenewstack.io/ai-coding-delivery-gap/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "It&#8217;s the best time in history to create code. AI models are more intelligent than ever, coding harnesses are maturing, The post Harvard studied 445 million work events. AI sped up coding, but not shipping. appeared first on The New Stack .",
     "takeaway": "Review The New Stack DevOps details and validate operational impact in staging before production rollout."
@@ -1371,7 +1371,7 @@
     "sourceName": "The New Stack DevOps",
     "sourceType": "Independent",
     "sourceUrl": "https://thenewstack.io/webflow-agent-code-review/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "Imagine: You ask an AI agent to update a web page, and the result looks right. Before you publish it, The post What it takes to make a platform agent-ready, according to Webflow&#8217;s CTO appeared first on The New Stack .",
     "takeaway": "Review The New Stack DevOps details and validate operational impact in staging before production rollout."
@@ -1388,7 +1388,7 @@
     "sourceName": "The New Stack DevOps",
     "sourceType": "Independent",
     "sourceUrl": "https://thenewstack.io/ai-coding-delivery-bottleneck/",
-    "severity": "Feature Update",
+    "severity": "Industry Trend",
     "date": "2026-12-12",
     "summary": "An AI coding agent can give a product manager a working prototype before the next planning meeting. Which is great! The post Move fast, don’t break 100 apps: Dan Garfield on keeping AI-powered coding on the rails appeared first on The New Stack .",
     "takeaway": "Review The New Stack DevOps details and validate operational impact in staging before production rollout."
@@ -1473,7 +1473,7 @@
     "sourceName": "PostgreSQL News",
     "sourceType": "Vendor",
     "sourceUrl": "https://www.postgresql.org/about/news/cloudnativepg-1310-and-1303-released-3480/",
-    "severity": "Feature Update",
+    "severity": "Major Release",
     "date": "2026-12-12",
     "summary": "The CloudNativePG Community announces the release of CloudNativePG 1.31.0 and the maintenance release 1.30.3 . CloudNativePG 1.31.0 brings safer failover and switchover, native OpenTelemetry log export, improved declarative management of databases and roles, in-place resource resizing of instance Pods and support for P",
     "takeaway": "Review PostgreSQL News release notes and validate impact on staging before rollout."
@@ -1490,7 +1490,7 @@
     "sourceName": "PostgreSQL News",
     "sourceType": "Vendor",
     "sourceUrl": "https://www.postgresql.org/about/news/pgadmin-4-v920-released-3481/",
-    "severity": "Feature Update",
+    "severity": "Major Release",
     "date": "2026-12-12",
     "summary": "The pgAdmin Development Team is pleased to announce the release of pgAdmin 4 version 9.20. This release of pgAdmin 4 includes 129 bug fixes and new features , including fixes for 14 security vulnerabilities (CVE-2026-145782 through CVE-2026-145795). For more details, please see the release notes . pgAdmin is the leadin",
     "takeaway": "Review PostgreSQL News release notes and validate impact on staging before rollout."
