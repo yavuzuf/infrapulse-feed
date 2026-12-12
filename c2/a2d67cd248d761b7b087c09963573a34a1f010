@@ -1,0 +1,19 @@
+scripts/generate_summary.py
+  s_0ee992c01effdd::t_f4220a6115a44b 20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c2a2d67cd248d761b7b087c09963573a34a1f010",
+  "prompts": {},
+  "sessions": {
+    "s_0ee992c01effdd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "12ee7ac5-8293-486c-af73-2009c0d074b0",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "UFUK YAVUZ <TCUYAVUZ@turkcell.entp.tgc>"
+    }
+  }
+}
