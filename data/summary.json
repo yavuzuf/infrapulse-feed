@@ -1,24 +1,13 @@
 {
-  "generatedAt": "2026-12-12T18:04:49Z",
+  "generatedAt": "2026-12-12T18:16:40Z",
   "model": "gemini-3.5-flash-lite",
-  "inputHash": "33ef2c25c822f51e",
+  "inputHash": "0efd1d3117210786",
   "items": [
     {
-      "id": "b7c6f80d9d15",
-      "headline": "Critical Authentication Vulnerability in Fortinet Products",
-      "why": "An active, high-severity authentication bypass in Fortinet FortiAnalyzer and FortiManager versions poses severe risks of unauthorized network access and potential system compromise.",
-      "action": "Immediately apply the official security patches or mitigation guidelines provided by Fortinet for all vulnerable FortiAnalyzer and FortiManager deployments.",
-      "category": "Networking",
-      "sourceName": "NIST NVD + CISA KEV",
-      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577",
-      "cveId": "CVE-2026-147577",
-      "isKev": true
-    },
-    {
       "id": "8c69b14b851c",
-      "headline": "Active Code Injection Flaw in .NET Framework",
-      "why": "Unauthenticated attackers can exploit a code injection vulnerability over the network in the .NET Framework, leading to potential arbitrary code execution.",
-      "action": "Review and deploy the latest security updates released by Microsoft to address this critical .NET Framework vulnerability.",
+      "headline": "Critical .NET Framework Code Injection Vulnerability Actively Exploited",
+      "why": "This vulnerability allows unauthorized attackers to execute code over a network and has been actively exploited, posing severe risk to enterprise systems.",
+      "action": "Apply the necessary patches immediately to comply with the CISA KEV remediation deadline.",
       "category": "OS",
       "sourceName": "NIST NVD + CISA KEV",
       "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
@@ -26,25 +15,36 @@
       "isKev": true
     },
     {
-      "id": "71bb77b44247",
-      "headline": "Remote Code Execution Risk in F5 BIG-IP APM",
-      "why": "Provisioned BIG-IP APM systems with configured VDI profiles are susceptible to unauthenticated remote code execution via undisclosed traffic management requests.",
-      "action": "Disable affected VDI profiles or apply the necessary patches from F5 to secure the Traffic Management Microkernel against RCE.",
-      "category": "Networking",
-      "sourceName": "NIST NVD + CISA KEV",
-      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717",
-      "cveId": "CVE-2026-145717",
-      "isKev": true
+      "id": "548604cf5796",
+      "headline": "HashiCorp Confirms HCP Terraform Breach and Service Outage",
+      "why": "A security breach impacted a subset of customers using the hosted HCP Terraform service, leaving the platform offline and threatening sensitive infrastructure configurations.",
+      "action": "Contact HashiCorp to verify if your organization is among the affected subset and review infrastructure access tokens.",
+      "category": "Security",
+      "sourceName": "The Hacker News",
+      "sourceUrl": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
+      "cveId": null,
+      "isKev": false
     },
     {
-      "id": "b17ab83caa8b",
-      "headline": "Insecure Default Database Credentials in Letta",
-      "why": "Letta versions up to 0.16.8 ship with a default PostgreSQL configuration exposing the database superuser on port 5432 with default credentials, allowing remote attackers to access tenant data and run OS commands.",
-      "action": "Update Letta to a secure version and immediately change default PostgreSQL database credentials and restrict network exposure.",
+      "id": "e5b2bea68a41",
+      "headline": "Ledger Device Signing Flaw Puts Crypto Wallet Private Keys at Risk",
+      "why": "A cryptographic signing flaw in specific hardware wallet configurations allows attackers to derive private keys, threatening digital asset security.",
+      "action": "Urge affected users and teams to immediately move funds and update their device applications.",
+      "category": "Security",
+      "sourceName": "The Hacker News",
+      "sourceUrl": "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html",
+      "cveId": null,
+      "isKev": false
+    },
+    {
+      "id": "aa777ec78962",
+      "headline": "PostgreSQL Announces More Frequent Minor Release Schedule",
+      "why": "Shifting to a more frequent minor release schedule changes how database patches and bug fixes are delivered, impacting maintenance and operational planning.",
+      "action": "Adjust database maintenance calendars starting in February 2027 to accommodate the new update frequency.",
       "category": "Databases",
-      "sourceName": "NIST NVD",
-      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-150649",
-      "cveId": "CVE-2026-150649",
+      "sourceName": "PostgreSQL News",
+      "sourceUrl": "https://www.postgresql.org/about/news/changes-to-the-postgresql-minor-release-schedule-3482/",
+      "cveId": null,
       "isKev": false
     }
   ]
