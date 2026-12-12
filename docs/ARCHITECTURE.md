@@ -10,7 +10,7 @@ Embed-Ready UI: Built as a self-contained index.html page (Tailwind CSS via CDN)
 2. Architecture & Working Principle
 The system separates data collection and persistence (GitHub) from presentation and filtering (browser):
 
-Scheduled or Manual Collection (.github/workflows/update-feed.yml): Runs every 6 hours (0 */6 * * * UTC) or on-demand via workflow_dispatch, checking out main and running Python 3.12.
+Scheduled or Manual Collection (.github/workflows/update-feed.yml): Runs every 6 hours (17 */6 * * * UTC, i.e. :17 past 00:00, 06:00, 12:00, 18:00) or on-demand via workflow_dispatch, checking out main and running Python 3.12.
 
 Ingestion, Filtering & Rolling Archive (scripts/fetch_infra_news.py):
 
