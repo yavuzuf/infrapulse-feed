@@ -1,0 +1,34 @@
+body {
+  background-color: #060b16;
+  color: #e2e8f0;
+  overflow-x: hidden;
+}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #0f172a; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #475569; }
+.noc-grid {
+  background-image:
+    linear-gradient(to right, rgba(30, 41, 59, 0.32) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 41, 59, 0.32) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Header clearance for hosts that overlay their own toolbar (Google Sites). Override with ?embed=1. */
+:root { --safe-top: 3.5rem; }
+@media (min-width: 640px) { :root { --safe-top: 4rem; } }
+.safe-top { padding-top: var(--safe-top); }
+html.embed { --safe-top: 0.5rem; }
+html.embed footer { display: none; }
+
+/* Respect users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible { outline: 2px solid #38bdf8; outline-offset: 2px; }
