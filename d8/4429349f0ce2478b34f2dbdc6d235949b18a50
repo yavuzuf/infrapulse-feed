@@ -1,0 +1,21 @@
+docs/ARCHITECTURE.md
+  s_0ee992c01effdd::t_3cc53b33e94ff2 13
+.github/workflows/update-feed.yml
+  s_0ee992c01effdd::t_138dda72c4f455 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "d84429349f0ce2478b34f2dbdc6d235949b18a50",
+  "prompts": {},
+  "sessions": {
+    "s_0ee992c01effdd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "12ee7ac5-8293-486c-af73-2009c0d074b0",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "UFUK YAVUZ <TCUYAVUZ@turkcell.entp.tgc>"
+    }
+  }
+}
