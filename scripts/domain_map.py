@@ -1,37 +1,16 @@
-"""Maps a CVE (description + affected product text) to one of the 14 InfraOps domains."""
+"""Maps a CVE (description + affected product text) to one of the configured domains (config/domain.json)."""
+import os
 import re
+import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pulse_config import load_config  # noqa: E402
+
+_CVE = load_config().get("cve", {})
 # (domain, sub tag, keywords). First match wins, so more specific domains come first.
-DOMAIN_RULES = [
-    ("Containers", "Kubernetes / Containers",
-     ["kubernetes", "kubelet", "kubectl", "docker", "containerd", "runc", "podman", "openshift", "helm", "istio", "cri-o"]),
-    ("Databases", "Databases",
-     ["postgresql", "mysql", "mariadb", "mongodb", "redis", "oracle database", "sap hana", "sql server",
-      "cassandra", "elasticsearch", "couchdb", "influxdb", "clickhouse"]),
-    ("Backup/DR", "Backup / DR",
-     ["veeam", "commvault", "rubrik", "cohesity", "veritas", "netbackup", "acronis", "bacula", "avamar"]),
-    ("Observability", "Observability",
-     ["grafana", "prometheus", "opentelemetry", "splunk", "datadog", "zabbix", "nagios", "kibana", "new relic"]),
-    ("Automation/IaC", "Automation / IaC",
-     ["ansible", "terraform", "opentofu", "jenkins", "gitlab", "puppet", "saltstack", "argo cd", "argocd", "github actions"]),
-    ("AI", "AI Infrastructure",
-     ["pytorch", "tensorflow", "langchain", "ollama", "llama", "mlflow", "ray serve", "vllm", "hugging face", "model context protocol"]),
-    ("Networking", "Networking",
-     ["cisco", "juniper", "fortinet", "fortigate", "fortios", "palo alto", "pan-os", "big-ip", "arista", "mikrotik",
-      "router", "firewall", "vpn", "bgp", "sd-wan"]),
-    ("Storage", "Storage & SAN",
-     ["netapp", "ontap", "pure storage", "ceph", "minio", "glusterfs", "dell emc", "powerstore", "hitachi vantara", "truenas"]),
-    ("Hardware", "Hardware / Firmware",
-     ["firmware", "bios", "uefi", "bmc", "idrac", "ilo", "nvidia", "intel", "amd", "supermicro", "lenovo", "gpu driver"]),
-    ("Middleware", "Middleware",
-     ["nginx", "apache http", "apache tomcat", "tomcat", "kafka", "rabbitmq", "activemq", "jboss", "wildfly", "websphere",
-      "weblogic", "haproxy", "envoy", "traefik"]),
-    ("Cloud", "Cloud",
-     ["amazon web services", "aws", "azure", "google cloud", "gcp", "openstack", "alibaba cloud"]),
-    ("OS", "Operating Systems",
-     ["linux kernel", "windows", "red hat enterprise", "rhel", "ubuntu", "debian", "suse", "vmware", "esxi", "vcenter",
-      "macos", "freebsd", "hyper-v", "proxmox", "kvm"]),
-]
+DOMAIN_RULES = [(r["category"], r["subTag"], r["keywords"]) for r in _CVE.get("rules", [])]
+DEFAULT_DOMAIN = _CVE.get("defaultCategory", "")
+DEFAULT_TAG = _CVE.get("defaultSubTag", "")
 
 _COMPILED = [
     (domain, tag, re.compile(r"(?<![a-z0-9])(?:" + "|".join(re.escape(k) for k in kws) + r")(?![a-z0-9])", re.I))
@@ -39,8 +18,10 @@ _COMPILED = [
 ]
 
 
-def map_domain(text: str, default: str = "Security", default_tag: str = "Security Advisories"):
+def map_domain(text: str, default: str = None, default_tag: str = None):
     """Returns (category, subTag) for free text such as a CVE description plus CPE strings."""
+    default = default or DEFAULT_DOMAIN
+    default_tag = default_tag or DEFAULT_TAG
     haystack = text or ""
     for domain, tag, pattern in _COMPILED:
         if pattern.search(haystack):

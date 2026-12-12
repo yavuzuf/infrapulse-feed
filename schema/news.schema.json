@@ -8,7 +8,7 @@
     "properties": {
       "id": { "type": "string" },
       "headline": { "type": "string" },
-      "category": { "enum": ["Databases", "Cloud", "Containers", "Middleware", "OS", "Security", "Hardware", "AI", "Datacenter", "Storage", "Networking", "Observability", "Backup/DR", "Automation/IaC"] },
+      "category": { "type": "string", "minLength": 1, "description": "One of the category names in config/domain.json." },
       "alsoIn": { "type": "array", "items": { "type": "string" } },
       "subTag": { "type": "string" },
       "cveId": { "type": ["string", "null"] },

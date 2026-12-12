@@ -1,133 +1,62 @@
-const LIVE_FEED_JSON_URL =
-  "https://raw.githubusercontent.com/yavuzuf/infrapulse-feed/main/data/news.json";
-const LIVE_SUMMARY_JSON_URL =
-  "https://raw.githubusercontent.com/yavuzuf/infrapulse-feed/main/data/summary.json";
+// Everything topic-specific comes from config/domain.json via assets/config.js (see scripts/build.js).
+const PULSE = window.PULSE_CONFIG;
+const CVE_ON = !!(PULSE.cve && PULSE.cve.enabled);
+const MIN_CVSS = CVE_ON ? Number(PULSE.cve.minCvss) : 0;
+const CVSS_TAG = `CVSS > ${MIN_CVSS.toFixed(1)}`;
+const RAW_BASE = `https://raw.githubusercontent.com/${PULSE.repo}/${PULSE.branch}`;
+const LIVE_FEED_JSON_URL = `${RAW_BASE}/data/news.json`;
+const LIVE_SUMMARY_JSON_URL = `${RAW_BASE}/data/summary.json`;
 const LIVE_FEED_COMMIT_API_URL =
-  "https://api.github.com/repos/yavuzuf/infrapulse-feed/commits?path=data/news.json&per_page=1";
+  `https://api.github.com/repos/${PULSE.repo}/commits?path=data/news.json&per_page=1`;
 
 let newsData = [];
 let isLoading = true;
 let loadError = false;
 
-const trustedSources = [
-  {
-    group: 'Databases & Data Platforms',
-    items: [
-      { name: 'Oracle Database Insider & Security Alerts', type: 'Vendor', url: 'https://blogs.oracle.com/database/' },
-      { name: 'PostgreSQL Global News Archive', type: 'Vendor', url: 'https://www.postgresql.org/about/newsarchive/' },
-      { name: 'Microsoft SQL Server Blog', type: 'Vendor', url: 'https://www.microsoft.com/en-us/sql-server/blog/' },
-      { name: 'SAP HANA & Security Notes Portal', type: 'Vendor', url: 'https://community.sap.com/topics/hana' },
-      { name: 'MongoDB & Cassandra Engineering Blogs', type: 'Vendor', url: 'https://www.mongodb.com/blog' }
-    ]
-  },
-  {
-    group: 'Cloud, Virtualization & FinOps',
-    items: [
-      { name: 'AWS News & Architecture Blog', type: 'Vendor', url: 'https://aws.amazon.com/blogs/aws/' },
-      { name: 'Microsoft Azure Updates & MSRC', type: 'Vendor', url: 'https://azure.microsoft.com/en-us/updates/' },
-      { name: 'Google Cloud Infrastructure Blog', type: 'Vendor', url: 'https://cloud.google.com/blog/' },
-      { name: 'Broadcom VMware Cloud Foundation Blog', type: 'Vendor', url: 'https://blogs.vmware.com/cloud-foundation/' },
-      { name: 'The Register (Cloud & Virtualization)', type: 'Independent', url: 'https://www.theregister.com/' }
-    ]
-  },
-  {
-    group: 'Containers, Kubernetes & Middleware',
-    items: [
-      { name: 'CNCF Official Blog', type: 'Vendor', url: 'https://www.cncf.io/blog/' },
-      { name: 'Red Hat OpenShift & Hybrid Cloud Blog', type: 'Vendor', url: 'https://www.redhat.com/en/blog' },
-      { name: 'The New Stack (Cloud-Native & K8s)', type: 'Independent', url: 'https://thenewstack.io/' },
-      { name: 'F5 NGINX Engineering Blog', type: 'Vendor', url: 'https://www.f5.com/company/blog/nginx' },
-      { name: 'Apache Kafka / Confluent Engineering', type: 'Vendor', url: 'https://www.confluent.io/blog/' }
-    ]
-  },
-  {
-    group: 'Operating Systems & Linux Kernel',
-    items: [
-      { name: 'Red Hat Enterprise Linux (RHEL) Blog', type: 'Vendor', url: 'https://www.redhat.com/en/blog/channel/red-hat-enterprise-linux' },
-      { name: 'Linux Kernel Mailing List (LKML)', type: 'Vendor', url: 'https://lkml.org/' },
-      { name: 'Ubuntu Server & Canonical Security', type: 'Vendor', url: 'https://ubuntu.com/blog/topics/server' },
-      { name: 'Microsoft Windows Server Tech Community', type: 'Vendor', url: 'https://techcommunity.microsoft.com/category/windows-server' },
-      { name: 'Proxmox VE Forum & Release Announcements', type: 'Vendor', url: 'https://forum.proxmox.com/forums/announcements.7/' }
-    ]
-  },
-  {
-    group: 'Security, CVEs (CVSS > 8.0) & Cryptography',
-    items: [
-      { name: 'CISA Known Exploited Vulnerabilities (KEV)', type: 'Vendor', url: 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog' },
-      { name: 'NIST National Vulnerability Database (NVD)', type: 'Vendor', url: 'https://nvd.nist.gov/' },
-      { name: 'BleepingComputer Security Desk', type: 'Independent', url: 'https://www.bleepingcomputer.com/news/security/' },
-      { name: 'Krebs on Security', type: 'Independent', url: 'https://krebsonsecurity.com/' },
-      { name: 'The Hacker News', type: 'Independent', url: 'https://thehackernews.com/' }
-    ]
-  },
-  {
-    group: 'Hardware, Silicon & AI Infrastructure',
-    items: [
-      { name: 'NVIDIA Technical & Data Center Blog', type: 'Vendor', url: 'https://developer.nvidia.com/blog/' },
-      { name: 'SemiAnalysis (Silicon & AI Infra)', type: 'Independent', url: 'https://semianalysis.com/' },
-      { name: 'ServeTheHome (Enterprise Server & CXL)', type: 'Independent', url: 'https://www.servethehome.com/' },
-      { name: 'Ars Technica IT & Hardware', type: 'Independent', url: 'https://arstechnica.com/information-technology/' }
-    ]
-  },
-  {
-    group: 'Datacenter Facilities, Power & Cooling',
-    items: [
-      { name: 'Data Center Dynamics (DCD)', type: 'Independent', url: 'https://www.datacenterdynamics.com/' },
-      { name: 'Uptime Institute Journal', type: 'Independent', url: 'https://journal.uptimeinstitute.com/' },
-      { name: 'Data Center Frontier', type: 'Independent', url: 'https://www.datacenterfrontier.com/' },
-      { name: 'CISA ICS / Facility Advisories', type: 'Vendor', url: 'https://www.cisa.gov/news-events/ics-advisories' }
-    ]
-  },
-  {
-    group: 'Enterprise Storage, SAN & Backup / DR',
-    items: [
-      { name: 'Blocks & Files (Storage & Backup)', type: 'Independent', url: 'https://blocksandfiles.com/' },
-      { name: 'StorageNewsletter', type: 'Independent', url: 'https://www.storagenewsletter.com/' },
-      { name: 'Veeam & Rubrik Security Advisories', type: 'Vendor', url: 'https://www.veeam.com/blog/' },
-      { name: 'OpenZFS & Ceph Release Blogs', type: 'Vendor', url: 'https://ceph.io/en/news/blog/' }
-    ]
-  },
-  {
-    group: 'Networking, Observability & Automation / IaC',
-    items: [
-      { name: 'Cisco Security Advisories (PSIRT)', type: 'Vendor', url: 'https://sec.cloudapps.cisco.com/security/center/publicationListing.x' },
-      { name: 'Packet Pushers & Network World', type: 'Independent', url: 'https://packetpushers.net/' },
-      { name: 'OpenTelemetry & Prometheus Blogs', type: 'Vendor', url: 'https://opentelemetry.io/blog/' },
-      { name: 'Grafana Labs Engineering Blog', type: 'Vendor', url: 'https://grafana.com/blog/' },
-      { name: 'Red Hat Ansible & OpenTofu Blogs', type: 'Vendor', url: 'https://opentofu.org/blog/' }
-    ]
-  }
-];
+const trustedSources = PULSE.trustedSources || [];
+const categories = ['All', ...PULSE.categories.map(c => c.name)];
+const quickTags = [...(CVE_ON ? [CVSS_TAG] : []), ...(PULSE.quickTags || [])];
 
-const categories = [
-  'All', 'Databases', 'Cloud', 'Containers', 'Middleware', 'OS',
-  'Security', 'Hardware', 'AI', 'Datacenter', 'Storage',
-  'Networking', 'Observability', 'Backup/DR', 'Automation/IaC'
-];
-
-const quickTags = [
-  'CVSS > 8.0', 'Oracle', 'PostgreSQL', 'MySQL', 'SAP HANA',
-  'VMware', 'OpenShift', 'Kubernetes', 'NGINX', 'RHEL',
-  'PQC', 'NVIDIA', 'MCP', 'Liquid Cooling',
-  'NVMe-oF', 'BGP', 'OpenTelemetry', 'Backup', 'Ansible'
-];
-
-const categoryStyles = {
-  'Databases':      { badge: 'bg-sky-500/15 text-sky-300 border-sky-500/30', icon: 'M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4' },
-  'Cloud':          { badge: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30', icon: 'M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z' },
-  'Containers':     { badge: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30', icon: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4' },
-  'Middleware':     { badge: 'bg-violet-500/15 text-violet-300 border-violet-500/30', icon: 'M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4' },
-  'OS':             { badge: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30', icon: 'M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z' },
-  'Security':       { badge: 'bg-rose-500/15 text-rose-300 border-rose-500/30', icon: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z' },
-  'Hardware':       { badge: 'bg-amber-500/15 text-amber-300 border-amber-500/30', icon: 'M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10' },
-  'AI':             { badge: 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30', icon: 'M13 10V3L4 14h7v7l9-11h-7z' },
-  'Datacenter':     { badge: 'bg-orange-500/15 text-orange-300 border-orange-500/30', icon: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4' },
-  'Storage':        { badge: 'bg-teal-500/15 text-teal-300 border-teal-500/30', icon: 'M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2' },
-  'Networking':     { badge: 'bg-blue-500/15 text-blue-300 border-blue-500/30', icon: 'M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9' },
-  'Observability':  { badge: 'bg-lime-500/15 text-lime-300 border-lime-500/30', icon: 'M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z' },
-  'Backup/DR':      { badge: 'bg-yellow-500/15 text-yellow-300 border-yellow-500/30', icon: 'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15' },
-  'Automation/IaC': { badge: 'bg-purple-500/15 text-purple-300 border-purple-500/30', icon: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4' }
+// Full class strings must stay literal here so Tailwind's scanner compiles them.
+const COLOR_BADGES = {
+  amber: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+  blue: 'bg-blue-500/15 text-blue-300 border-blue-500/30',
+  cyan: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+  emerald: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+  fuchsia: 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30',
+  indigo: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+  lime: 'bg-lime-500/15 text-lime-300 border-lime-500/30',
+  orange: 'bg-orange-500/15 text-orange-300 border-orange-500/30',
+  purple: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+  rose: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+  sky: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+  teal: 'bg-teal-500/15 text-teal-300 border-teal-500/30',
+  violet: 'bg-violet-500/15 text-violet-300 border-violet-500/30',
+  yellow: 'bg-yellow-500/15 text-yellow-300 border-yellow-500/30'
 };
+
+const ICON_PATHS = {
+  database: 'M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4',
+  cloud: 'M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z',
+  cube: 'M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4',
+  swap: 'M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4',
+  chip: 'M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z',
+  lock: 'M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z',
+  server: 'M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10',
+  bolt: 'M13 10V3L4 14h7v7l9-11h-7z',
+  building: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4',
+  disk: 'M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2',
+  globe: 'M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9',
+  chart: 'M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z',
+  refresh: 'M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15',
+  code: 'M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4'
+};
+
+const categoryStyles = Object.fromEntries(PULSE.categories.map(c => [
+  c.name,
+  { badge: COLOR_BADGES[c.color] || COLOR_BADGES.sky, icon: ICON_PATHS[c.icon] || ICON_PATHS.globe }
+]));
+const DEFAULT_CATEGORY_STYLE = categoryStyles[PULSE.categories[0].name];
 
 const severityStyles = {
   'Critical Patch': 'bg-rose-500/15 text-rose-300 border-rose-500/40',
@@ -144,7 +73,7 @@ let lastFilterSignature = '';
 
 // Sandboxed iframes (Google Sites embeds) throw SecurityError on any localStorage access.
 // Storage is a convenience only: never let it stop the dashboard from loading.
-const WATCHLIST_KEY = 'infrapulse_watchlist_v3';
+const WATCHLIST_KEY = `${PULSE.slug}_watchlist_v3`;
 function loadWatchlist() {
   try {
     const saved = JSON.parse(localStorage.getItem(WATCHLIST_KEY) || '[]');
@@ -196,7 +125,7 @@ function renderCategoryTabs() {
 function renderTechPills() {
   const container = document.getElementById('techPills');
   container.innerHTML = quickTags.map(tag => {
-    const isActive = (tag === 'CVSS > 8.0' && state.cvssOnly) || state.activeTag === tag;
+    const isActive = (tag === CVSS_TAG && state.cvssOnly) || state.activeTag === tag;
     return `
       <button onclick="toggleTechTag('${tag}')"
         class="px-2.5 py-1 rounded-md text-[11px] font-mono transition border ${
@@ -212,10 +141,10 @@ function renderTechPills() {
 
 function getFilteredItems(ignoreSeverity = false) {
   return newsData.filter(item => {
-    if (item.cveId && !(typeof item.cvssScore === 'number' && item.cvssScore > 8.0)) {
+    if (item.cveId && !(typeof item.cvssScore === 'number' && item.cvssScore > MIN_CVSS)) {
       return false;
     }
-    if (state.cvssOnly && !(item.cveId && item.cvssScore > 8.0)) return false;
+    if (state.cvssOnly && !(item.cveId && item.cvssScore > MIN_CVSS)) return false;
     if (state.watchlistOnly && !state.watchlist.includes(item.id)) return false;
     if (state.category !== 'All' && item.category !== state.category) return false;
     if (!ignoreSeverity && state.severity !== 'All' && item.severity !== state.severity) return false;
@@ -228,7 +157,7 @@ function getFilteredItems(ignoreSeverity = false) {
       if (!Number.isNaN(itemTime) && itemTime < cutoffTime) return false;
     }
 
-    if (state.activeTag && state.activeTag !== 'CVSS > 8.0') {
+    if (state.activeTag && state.activeTag !== CVSS_TAG) {
       const tagHaystack = `${item.subTag || ''} ${item.headline || ''} ${item.summary || ''}`.toLowerCase();
       if (!tagHaystack.includes(state.activeTag.toLowerCase())) return false;
     }
@@ -259,7 +188,7 @@ function safeUrl(value) {
 }
 
 const impactCardStyles = {
-  'Critical Patch': { hint: 'CVSS > 8.0', text: 'text-rose-300', num: 'text-rose-400', border: 'border-rose-950/80', active: 'border-rose-400 ring-1 ring-rose-400/60 bg-rose-950/40' },
+  'Critical Patch': { hint: CVSS_TAG, text: 'text-rose-300', num: 'text-rose-400', border: 'border-rose-950/80', active: 'border-rose-400 ring-1 ring-rose-400/60 bg-rose-950/40' },
   'Major Release':  { hint: 'New versions', text: 'text-indigo-300', num: 'text-indigo-400', border: 'border-indigo-950/70', active: 'border-indigo-400 ring-1 ring-indigo-400/60 bg-indigo-950/40' },
   'Feature Update': { hint: 'New capabilities', text: 'text-emerald-300', num: 'text-emerald-400', border: 'border-emerald-950/70', active: 'border-emerald-400 ring-1 ring-emerald-400/60 bg-emerald-950/40' },
   'Industry Trend': { hint: 'Market signals', text: 'text-slate-300', num: 'text-slate-200', border: 'border-slate-800', active: 'border-slate-300 ring-1 ring-slate-300/50 bg-slate-800/60' }
@@ -269,7 +198,9 @@ const impactCardStyles = {
 function renderImpactStrip() {
   const counts = {};
   getFilteredItems(true).forEach(i => { counts[i.severity] = (counts[i.severity] || 0) + 1; });
-  document.getElementById('impactStrip').innerHTML = Object.entries(impactCardStyles).map(([key, st]) => {
+  document.getElementById('impactStrip').innerHTML = Object.entries(impactCardStyles)
+    .filter(([key]) => CVE_ON || key !== 'Critical Patch')
+    .map(([key, st]) => {
     const isActive = state.severity === key;
     return `<button type="button" onclick="setSeverity('${key}')" aria-pressed="${isActive}"
       class="text-left rounded-xl border p-4 transition hover:bg-slate-800/70 ${isActive ? st.active : 'bg-slate-900/85 ' + st.border}">
@@ -359,14 +290,17 @@ function renderDashboard() {
   document.getElementById('resultsStatus').textContent = `${filtered.length} advisories match the current filters.`;
 
   document.getElementById('metricTotal').textContent = filtered.length;
-  document.getElementById('metricCritical').textContent = filtered.filter(i => i.cvssScore && i.cvssScore > 8.0).length;
-  document.getElementById('metricKev').textContent = filtered.filter(i => i.isKev).length;
+  // CVE-only widgets are removed from the page when the topic has no CVE feed.
+  if (CVE_ON) {
+    document.getElementById('metricCritical').textContent = filtered.filter(i => i.cvssScore && i.cvssScore > MIN_CVSS).length;
+    document.getElementById('metricKev').textContent = filtered.filter(i => i.isKev).length;
+  }
   document.getElementById('metricNew').textContent = filtered.filter(isNewItem).length;
   document.getElementById('watchlistCountBadge').textContent = state.watchlist.length;
   renderImpactStrip();
 
   const cvssBtn = document.getElementById('cvssOnlyBtn');
-  cvssBtn.className = state.cvssOnly
+  if (cvssBtn) cvssBtn.className = state.cvssOnly
     ? 'inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold bg-rose-600 text-white border border-rose-400 shadow-sm transition'
     : 'inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold bg-rose-950/50 hover:bg-rose-900/60 text-rose-300 border border-rose-500/40 transition';
 
@@ -382,7 +316,7 @@ function renderDashboard() {
   if (state.cvssOnly || state.watchlistOnly || state.dateRange !== 'All') {
     banner.classList.remove('hidden');
     const parts = [];
-    if (state.cvssOnly) parts.push('CVSS > 8.0 CVEs Only');
+    if (state.cvssOnly) parts.push(`${CVSS_TAG} CVEs Only`);
     if (state.watchlistOnly) parts.push('Saved Ops Watchlist');
     if (state.dateRange !== 'All') parts.push(`Last ${state.dateRange} Day${state.dateRange === '1' ? '' : 's'}`);
     document.getElementById('activeStatusText').textContent = `Active View: ${parts.join(' · ')} (${filtered.length} matching advisories)`;
@@ -397,12 +331,12 @@ function renderDashboard() {
 
     if (loadError) {
       document.getElementById('emptyStateTitle').textContent = 'Could not load data/news.json from GitHub.';
-      document.getElementById('emptyStateDesc').textContent = 'Verify that yavuzuf/infrapulse-feed is Public and that the Update InfraPulse Feed workflow has populated data/news.json.';
+      document.getElementById('emptyStateDesc').textContent = `Verify that ${PULSE.repo} is Public and that the ${PULSE.workflowName} workflow has populated data/news.json.`;
     } else if (newsData.length === 0) {
       document.getElementById('emptyStateTitle').textContent = 'data/news.json is currently empty.';
-      document.getElementById('emptyStateDesc').textContent = 'Run the "Update InfraPulse Feed" workflow in GitHub Actions to populate data/news.json, then click Sync Feed Now.';
+      document.getElementById('emptyStateDesc').textContent = `Run the "${PULSE.workflowName}" workflow in GitHub Actions to populate data/news.json, then click Sync Feed Now.`;
     } else {
-      document.getElementById('emptyStateTitle').textContent = 'No infrastructure advisories match your active filters.';
+      document.getElementById('emptyStateTitle').textContent = 'No advisories match your active filters.';
       document.getElementById('emptyStateDesc').textContent = 'Try widening the date range (Last 30 Days / All Dates), clearing your keyword search, or resetting filters.';
     }
     return;
@@ -418,7 +352,7 @@ function renderDashboard() {
     `Showing ${pageItems.length} of ${filtered.length} · Show ${Math.min(PAGE_SIZE, filtered.length - pageItems.length)} more`;
 
   grid.innerHTML = pageItems.map(item => {
-    const catMeta = categoryStyles[item.category] || categoryStyles['Databases'];
+    const catMeta = categoryStyles[item.category] || DEFAULT_CATEGORY_STYLE;
     const sevClass = severityStyles[item.severity] || severityStyles['Industry Trend'];
     const isSaved = state.watchlist.includes(item.id);
 
@@ -525,7 +459,7 @@ function setCategory(cat) {
 }
 
 function toggleTechTag(tag) {
-  if (tag === 'CVSS > 8.0') {
+  if (tag === CVSS_TAG) {
     toggleCvssOnly();
     return;
   }
@@ -587,12 +521,12 @@ function exportWatchlistMarkdown() {
   }
 
   const title = state.watchlist.length > 0
-    ? '# InfraPulse Ops Watchlist Briefing'
-    : '# InfraPulse Filtered InfraOps Intelligence Briefing';
+    ? `# ${PULSE.shortName} Watchlist Briefing`
+    : `# ${PULSE.shortName} Filtered ${PULSE.briefingTitle}`;
 
   const mdLines = [
     title,
-    `Generated: ${new Date().toISOString().split('T')[0]} | Total Items: ${itemsToExport.length} | CVE Filter: CVSS > 8.0`,
+    `Generated: ${new Date().toISOString().split('T')[0]} | Total Items: ${itemsToExport.length}${CVE_ON ? ` | CVE Filter: ${CVSS_TAG}` : ''}`,
     '',
     ...itemsToExport.map(item => {
       const cvssInfo = item.cvssScore ? ` | **CVSS ${Number(item.cvssScore).toFixed(1)} (${item.cvssVersion || 'v3.1'})**${item.isKev ? ' [CISA KEV]' : ''}` : '';
@@ -613,7 +547,7 @@ function exportWatchlistMarkdown() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `infrapulse-ops-briefing-${new Date().toISOString().slice(0, 10)}.md`;
+  a.download = `${PULSE.slug}-briefing-${new Date().toISOString().slice(0, 10)}.md`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
@@ -745,7 +679,7 @@ async function loadDailyFeed(isManual = false) {
 
     if (!Array.isArray(freshItems)) throw new Error('Invalid JSON feed format');
 
-    newsData = freshItems.filter(item => !item.cveId || Number(item.cvssScore) > 8.0);
+    newsData = freshItems.filter(item => !item.cveId || Number(item.cvssScore) > MIN_CVSS);
     loadError = false;
     isLoading = false;
 
@@ -815,6 +749,32 @@ document.getElementById('sourcesModal').addEventListener('click', e => {
   if (e.target.id === 'sourcesModal') closeSourcesModal();
 });
 
+// Fills the static page chrome (titles, taglines, CVE-only controls) from config/domain.json.
+function applyConfigToPage() {
+  const text = {
+    name: PULSE.name,
+    tagline: PULSE.tagline,
+    badge: `${PULSE.categories.length} DOMAINS${CVE_ON ? ' · ' + CVSS_TAG : ''}`,
+    footer: PULSE.footer,
+    credit: PULSE.credit || '',
+    cvssBtn: `${CVSS_TAG} CVEs Only`,
+    cvssAlerts: `${CVSS_TAG} Alerts`,
+    modalSub: `Authoritative vendor engineering blogs and independent journalism across all ${PULSE.categories.length} domains`,
+    modalFeed: `Source Feed: ${PULSE.repo}/${PULSE.branch}/data/news.json${CVE_ON ? ' (' + CVSS_TAG + ')' : ''}`
+  };
+  document.title = PULSE.pageTitle || PULSE.name;
+  document.querySelectorAll('[data-cfg]').forEach(el => {
+    const v = text[el.dataset.cfg];
+    if (v !== undefined) el.textContent = v;
+  });
+  if (!CVE_ON) document.querySelectorAll('[data-cve-only]').forEach(el => el.remove());
+  const crit = document.getElementById('critPatchOption');
+  if (crit) crit.textContent = `Critical Patch (${CVSS_TAG})`;
+  const hints = (PULSE.quickTags || []).slice(0, 5).join(', ');
+  if (hints) document.getElementById('searchInput').placeholder = `Search headlines, sources, ${hints}...`;
+}
+
+applyConfigToPage();
 readHash();
 renderCategoryTabs();
 renderTechPills();

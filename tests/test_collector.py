@@ -53,6 +53,7 @@ class CanonicalUrlTests(unittest.TestCase):
         )
 
 
+@unittest.skipUnless(fin.CVE_ENABLED and fin.CONFIG["slug"] == "infrapulse", "InfraPulse-specific CVE domain rules")
 class DomainMapTests(unittest.TestCase):
     def test_kubernetes(self):
         self.assertEqual(map_domain("A flaw in the kubelet allows privilege escalation")[0], "Containers")

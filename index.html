@@ -25,16 +25,16 @@
           </div>
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white">InfraPulse Ops Intelligence</h1>
+              <h1 data-cfg="name" class="text-lg sm:text-xl font-bold tracking-tight text-white">InfraPulse Ops Intelligence</h1>
               <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                14 DOMAINS · CVSS &gt; 8.0
+                <span data-cfg="badge">14 DOMAINS · CVSS &gt; 8.0</span>
               </span>
               <span id="feedSyncBadge" role="status" aria-live="polite" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono bg-slate-800/90 text-slate-300 border border-slate-700/80">
                 CONNECTING...
               </span>
             </div>
-            <p class="text-xs text-slate-400 mt-0.5">Live GitHub Feed · DB, Cloud, Containers, MW, OS, Security, Hardware, AI, DC, Storage, Net, O11y, Backup/DR &amp; IaC</p>
+            <p data-cfg="tagline" class="text-xs text-slate-400 mt-0.5">Live GitHub Feed · DB, Cloud, Containers, MW, OS, Security, Hardware, AI, DC, Storage, Net, O11y, Backup/DR &amp; IaC</p>
           </div>
         </div>
 
@@ -42,19 +42,19 @@
         <div class="flex flex-wrap items-center gap-2">
           <button id="syncNowBtn" onclick="loadDailyFeed(true)"
             class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/30 transition"
-            title="Fetch latest JSON feed from yavuzuf/infrapulse-feed">
+            title="Fetch the latest JSON feed from GitHub">
             <svg id="syncIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
             </svg>
             <span>Sync Feed</span>
           </button>
 
-          <button id="cvssOnlyBtn" onclick="toggleCvssOnly()"
+          <button id="cvssOnlyBtn" data-cve-only onclick="toggleCvssOnly()"
             class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold bg-rose-950/50 hover:bg-rose-900/60 text-rose-300 border border-rose-500/40 transition">
             <svg class="w-4 h-4 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
             </svg>
-            <span>CVSS &gt; 8.0 CVEs Only</span>
+            <span data-cfg="cvssBtn">CVSS &gt; 8.0 CVEs Only</span>
           </button>
 
           <button id="toggleWatchlistBtn" onclick="toggleWatchlistView()"
@@ -110,9 +110,9 @@
         </div>
       </div>
 
-      <div class="rounded-xl bg-slate-900/85 border border-rose-950/80 p-4 flex items-center justify-between">
+      <div data-cve-only class="rounded-xl bg-slate-900/85 border border-rose-950/80 p-4 flex items-center justify-between">
         <div>
-          <p class="text-xs font-medium text-rose-300/80 uppercase tracking-wider">CVSS &gt; 8.0 Alerts</p>
+          <p data-cfg="cvssAlerts" class="text-xs font-medium text-rose-300/80 uppercase tracking-wider">CVSS &gt; 8.0 Alerts</p>
           <p id="metricCritical" class="text-2xl font-bold text-rose-400 font-mono mt-1">0</p>
         </div>
         <div class="h-10 w-10 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400">
@@ -120,7 +120,7 @@
         </div>
       </div>
 
-      <div class="rounded-xl bg-slate-900/85 border border-amber-950/70 p-4 flex items-center justify-between">
+      <div data-cve-only class="rounded-xl bg-slate-900/85 border border-amber-950/70 p-4 flex items-center justify-between">
         <div>
           <p class="text-xs font-medium text-amber-300/80 uppercase tracking-wider">Active Exploits (KEV)</p>
           <p id="metricKev" class="text-2xl font-bold text-amber-400 font-mono mt-1">0</p>
@@ -162,7 +162,7 @@
         <div class="md:col-span-3">
           <select id="severityFilter" aria-label="Filter by impact level" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700/80 text-sm text-slate-200 focus:outline-none focus:border-sky-500">
             <option value="All">All Impact Levels</option>
-            <option value="Critical Patch">Critical Patch (CVSS &gt; 8.0)</option>
+            <option id="critPatchOption" data-cve-only value="Critical Patch">Critical Patch (CVSS &gt; 8.0)</option>
             <option value="Major Release">Major Release</option>
             <option value="Feature Update">Feature Update</option>
             <option value="Industry Trend">Industry Trend</option>
@@ -251,8 +251,8 @@
   <!-- Bottom Footer -->
   <footer class="border-t border-slate-800/90 bg-slate-950/90 mt-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
-      <span>InfraPulse Ops Intelligence Dashboard · 14 InfraOps Domains · Strict CVSS &gt; 8.0 Vulnerability Filter</span>
-      <span class="font-mono text-slate-300">Prompted by Ufuk Yavuz</span>
+      <span data-cfg="footer">InfraPulse Ops Intelligence Dashboard · 14 InfraOps Domains · Strict CVSS &gt; 8.0 Vulnerability Filter</span>
+      <span data-cfg="credit" class="font-mono text-slate-300">Prompted by Ufuk Yavuz</span>
     </div>
   </footer>
 
@@ -261,8 +261,8 @@
     <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-5xl w-full max-h-[88vh] flex flex-col shadow-2xl">
       <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
         <div>
-          <h2 class="text-lg font-bold text-white">Trusted InfraOps Intelligence Sources</h2>
-          <p class="text-xs text-slate-400 mt-0.5">Authoritative vendor engineering blogs, security bulletins, and independent journalism across all 14 domains</p>
+          <h2 class="text-lg font-bold text-white">Trusted Intelligence Sources</h2>
+          <p data-cfg="modalSub" class="text-xs text-slate-400 mt-0.5">Authoritative vendor engineering blogs and independent journalism across all 14 domains</p>
         </div>
         <button onclick="closeSourcesModal()" class="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -270,7 +270,7 @@
       </div>
       <div id="sourcesModalBody" class="p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4 text-sm"></div>
       <div class="px-6 py-3.5 border-t border-slate-800 bg-slate-950/60 rounded-b-2xl flex items-center justify-between text-xs text-slate-400">
-        <span>Source Feed: yavuzuf/infrapulse-feed/main/data/news.json (CVSS &gt; 8.0)</span>
+        <span data-cfg="modalFeed">Source Feed: yavuzuf/infrapulse-feed/main/data/news.json (CVSS &gt; 8.0)</span>
         <button onclick="closeSourcesModal()" class="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium">Close</button>
       </div>
     </div>
@@ -279,6 +279,7 @@
   <!-- Toast Notification -->
   <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-lg bg-slate-800 border border-slate-700 text-xs font-medium text-white shadow-xl"></div>
 
+  <script src="assets/config.js" defer></script>
   <script src="assets/app.js" defer></script>
 </body>
 </html>

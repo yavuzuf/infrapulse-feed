@@ -13,6 +13,7 @@ from email.utils import parsedate_to_datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from domain_map import map_domain  # noqa: E402
+from pulse_config import category_names, cve_enabled, load_config, min_cvss  # noqa: E402
 
 CISA_KEV_JSON_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
 NVD_API_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0"
@@ -27,53 +28,14 @@ WINDOW_DAYS = 30
 PER_FEED_LIMIT = 6
 STALE_AFTER_FAILURES = 3
 
-CATEGORIES = {
-    "Databases", "Cloud", "Containers", "Middleware", "OS", "Security", "Hardware",
-    "AI", "Datacenter", "Storage", "Networking", "Observability", "Backup/DR", "Automation/IaC",
-}
+CONFIG = load_config()
+CATEGORIES = category_names(CONFIG)
 SEVERITIES = {"Critical Patch", "Major Release", "Feature Update", "Industry Trend"}
+CVE_ENABLED = cve_enabled(CONFIG)
+MIN_CVSS = min_cvss(CONFIG)
 
-# All 14 InfraOps Domains mapped to authoritative vendor & independent feeds
-RSS_SOURCES = [
-    # 1. Databases
-    ("Databases", "PostgreSQL", "PostgreSQL News", "Vendor", "https://www.postgresql.org/news.rss"),
-    ("Databases", "Oracle / DB", "Oracle Database Blog", "Vendor", "https://blogs.oracle.com/database/rss"),
-    # 2. Cloud
-    ("Cloud", "AWS", "AWS News Blog", "Vendor", "https://aws.amazon.com/blogs/aws/feed/"),
-    ("Cloud", "GCP", "Google Cloud Blog", "Vendor", "https://cloudblog.withgoogle.com/rss/"),
-    # 3. Containers
-    ("Containers", "Kubernetes", "CNCF Blog", "Vendor", "https://www.cncf.io/feed/"),
-    ("Containers", "OpenShift / K8s", "The New Stack", "Independent", "https://thenewstack.io/category/kubernetes/feed/"),
-    # 4. Middleware
-    ("Middleware", "NGINX", "NGINX Blog", "Vendor", "https://www.f5.com/company/blog/nginx/feed"),
-    ("Middleware", "Messaging / API", "The New Stack", "Independent", "https://thenewstack.io/feed/"),
-    # 5. OS
-    ("OS", "Linux / Virtualization", "ServeTheHome", "Independent", "https://www.servethehome.com/feed/"),
-    ("OS", "Enterprise OS", "The Register", "Independent", "https://www.theregister.com/software/headlines.atom"),
-    # 6. Security
-    ("Security", "Security Advisories", "BleepingComputer", "Independent", "https://www.bleepingcomputer.com/feed/"),
-    ("Security", "Threat Intel", "The Hacker News", "Independent", "https://feeds.feedburner.com/TheHackersNews"),
-    # 7. Hardware
-    ("Hardware", "NVIDIA GPU", "NVIDIA Technical Blog", "Vendor", "https://developer.nvidia.com/blog/feed"),
-    ("Hardware", "Silicon & Infra", "Ars Technica", "Independent", "https://feeds.arstechnica.com/arstechnica/technology-lab"),
-    # 8. AI
-    ("AI", "AI Infrastructure", "The New Stack AI", "Independent", "https://thenewstack.io/category/ai/feed/"),
-    # 9. Datacenter
-    ("Datacenter", "DC Facilities", "Data Center Dynamics", "Independent", "https://www.datacenterdynamics.com/en/rss/"),
-    ("Datacenter", "Power & Cooling", "Data Center Frontier", "Independent", "https://www.datacenterfrontier.com/feed/"),
-    # 10. Storage
-    ("Storage", "Storage & SAN", "Blocks & Files", "Independent", "https://blocksandfiles.com/feed/"),
-    # 11. Networking
-    ("Networking", "NetOps & BGP", "Packet Pushers", "Independent", "https://packetpushers.net/feed/"),
-    # 12. Observability
-    ("Observability", "OpenTelemetry", "OpenTelemetry Blog", "Vendor", "https://opentelemetry.io/blog/index.xml"),
-    ("Observability", "Prometheus", "Prometheus Blog", "Vendor", "https://prometheus.io/blog/feed.xml"),
-    # 13. Backup/DR
-    ("Backup/DR", "Cyber Resilience", "StorageNewsletter", "Independent", "https://www.storagenewsletter.com/feed/"),
-    # 14. Automation/IaC
-    ("Automation/IaC", "OpenTofu", "OpenTofu Blog", "Vendor", "https://opentofu.org/blog/feed.xml"),
-    ("Automation/IaC", "Platform Eng", "The New Stack DevOps", "Independent", "https://thenewstack.io/category/devops/feed/"),
-]
+# (category, sub tag, source name, source type, url) tuples built from config/domain.json
+RSS_SOURCES = [(x["category"], x["subTag"], x["name"], x["type"], x["url"]) for x in CONFIG["sources"]]
 
 # Per-source results of the current run: name -> {"ok": bool, "items": int, "error": str | None}
 RUN_STATS = {}
@@ -94,7 +56,7 @@ def record_stat(name: str, ok: bool, items: int = 0, error: str = None) -> None:
 def fetch_url(url: str, timeout: int = 20, headers: dict = None, retries: int = 3) -> str:
     """GET with retries and exponential backoff on transient errors."""
     request_headers = {
-        "User-Agent": "InfraPulse-Ops-Bot/1.0 (+https://github.com/yavuzuf/infrapulse-feed)",
+        "User-Agent": f"{CONFIG['shortName']}-Bot/1.0 (+https://github.com/{CONFIG['repo']})",
         "Accept": "application/json, application/xml, text/xml, */*",
     }
     if headers:
@@ -143,7 +105,7 @@ def fetch_cisa_kev_map() -> dict:
 
 
 def extract_highest_cvss(metrics: dict):
-    """Extracts highest baseScore strictly > 8.0 and its CVSS version."""
+    """Extracts highest baseScore strictly above MIN_CVSS and its CVSS version."""
     best_score = None
     best_ver = None
     for key, ver in (("cvssMetricV40", "v4.0"), ("cvssMetricV31", "v3.1"), ("cvssMetricV30", "v3.0")):
@@ -151,7 +113,7 @@ def extract_highest_cvss(metrics: dict):
             score = metric.get("cvssData", {}).get("baseScore")
             if score is not None:
                 val = float(score)
-                if val > 8.0 and (best_score is None or val > best_score):
+                if val > MIN_CVSS and (best_score is None or val > best_score):
                     best_score = val
                     best_ver = ver
     return best_score, best_ver
@@ -170,12 +132,12 @@ def cpe_text(cve: dict) -> str:
 
 
 def build_cve_item(cve: dict, kev_map: dict):
-    """Builds a feed item from an NVD CVE record, or None if it does not satisfy CVSS > 8.0."""
+    """Builds a feed item from an NVD CVE record, or None if it does not satisfy the CVSS threshold."""
     cve_id = (cve.get("id") or "").strip().upper()
     if not cve_id:
         return None
     score, version = extract_highest_cvss(cve.get("metrics", {}))
-    if score is None or score <= 8.0:
+    if score is None or score <= MIN_CVSS:
         return None
 
     is_kev = cve_id in kev_map
@@ -239,7 +201,7 @@ def fetch_high_cvss_nvd(kev_map: dict, days_back: int = 7, limit: int = 60, max_
                 print(f"[WARN] NVD query {param}={severity} failed: {exc}")
 
     items = sorted(found.values(), key=lambda i: (i["isKev"], i["cvssScore"]), reverse=True)[:limit]
-    print(f"[INFO] Collected {len(items)} NVD CVEs with CVSS > 8.0.")
+    print(f"[INFO] Collected {len(items)} NVD CVEs with CVSS > {MIN_CVSS}.")
     record_stat("NIST NVD", not failures, len(items), "; ".join(failures)[:200] or None)
     return items
 
@@ -473,10 +435,10 @@ def merge_and_prune(combined: list, today: datetime.date = None) -> list:
         if item_date < cutoff_date:
             continue
 
-        # Enforce strict CVSS > 8.0 rule for any CVE item
+        # Enforce the strict CVSS threshold for any CVE item
         cve_id = item.get("cveId")
         cvss_score = item.get("cvssScore")
-        if cve_id and not (isinstance(cvss_score, (int, float)) and float(cvss_score) > 8.0):
+        if cve_id and not (isinstance(cvss_score, (int, float)) and float(cvss_score) > MIN_CVSS):
             continue
 
         if not cve_id:
@@ -520,9 +482,13 @@ def build_health(previous: dict, run_stats: dict, now: datetime.datetime) -> dic
 
 def main():
     RUN_STATS.clear()
-    kev_map = fetch_cisa_kev_map()
-    nvd_items = fetch_high_cvss_nvd(kev_map=kev_map, days_back=7)
-    kev_items = build_kev_advisories(kev_map=kev_map, known_cves={i["cveId"] for i in nvd_items})
+    nvd_items, kev_items = [], []
+    if CVE_ENABLED:
+        kev_map = fetch_cisa_kev_map()
+        nvd_items = fetch_high_cvss_nvd(kev_map=kev_map, days_back=7)
+        kev_items = build_kev_advisories(kev_map=kev_map, known_cves={i["cveId"] for i in nvd_items})
+    else:
+        print("[INFO] CVE collection disabled in config/domain.json; RSS sources only.")
 
     rss_items = []
     for src in RSS_SOURCES:
@@ -545,7 +511,7 @@ def main():
 
     failed = [n for n, s in health["sources"].items() if not s["ok"]]
     stale = [n for n, s in health["sources"].items() if s["consecutiveFailures"] >= STALE_AFTER_FAILURES]
-    print(f"[SUCCESS] Wrote {len(final_items)} advisories (rolling {WINDOW_DAYS}-day window, CVSS > 8.0) to {DATA_PATH}")
+    print(f"[SUCCESS] Wrote {len(final_items)} advisories (rolling {WINDOW_DAYS}-day window{f", CVSS > {MIN_CVSS}" if CVE_ENABLED else ""}) to {DATA_PATH}")
     print(f"[HEALTH] {len(health['sources']) - len(failed)}/{len(health['sources'])} sources ok this run.")
     if failed:
         print(f"[HEALTH] Failed this run: {', '.join(failed)}")

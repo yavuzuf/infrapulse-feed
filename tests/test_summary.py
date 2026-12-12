@@ -2,10 +2,25 @@ import datetime
 import os
 import sys
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
 
 import generate_summary as gs  # noqa: E402
+
+_patcher = None
+
+
+def setUpModule():
+    """These tests describe the CVE-mode summary shape regardless of the repo's topic config."""
+    global _patcher
+    _patcher = mock.patch.multiple(gs, CVE_MODE=True, CVE_ITEMS=1, NEWS_ITEMS=3, TOTAL_ITEMS=4)
+    _patcher.start()
+
+
+def tearDownModule():
+    _patcher.stop()
+
 
 NOW = datetime.datetime(2026, 12, 12, 10, 0, tzinfo=datetime.timezone.utc)
 
