@@ -142,6 +142,23 @@ if (EMBED_MODE) document.documentElement.classList.add('embed');
 
 let lastFilterSignature = '';
 
+// Sandboxed iframes (Google Sites embeds) throw SecurityError on any localStorage access.
+// Storage is a convenience only: never let it stop the dashboard from loading.
+const WATCHLIST_KEY = 'infrapulse_watchlist_v3';
+function loadWatchlist() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(WATCHLIST_KEY) || '[]');
+    return Array.isArray(saved) ? saved : [];
+  } catch (_) {
+    return [];
+  }
+}
+function saveWatchlist(list) {
+  try {
+    localStorage.setItem(WATCHLIST_KEY, JSON.stringify(list));
+  } catch (_) { /* in-memory only for this session */ }
+}
+
 let state = {
   visible: PAGE_SIZE,
   category: 'All',
@@ -152,7 +169,7 @@ let state = {
   activeTag: '',
   cvssOnly: false,
   watchlistOnly: false,
-  watchlist: JSON.parse(localStorage.getItem('infrapulse_watchlist_v3') || '[]')
+  watchlist: loadWatchlist()
 };
 
 function renderCategoryTabs() {
@@ -537,7 +554,7 @@ function toggleBookmark(id) {
     state.watchlist.push(id);
     showToast('Saved to Ops Watchlist');
   }
-  localStorage.setItem('infrapulse_watchlist_v3', JSON.stringify(state.watchlist));
+  saveWatchlist(state.watchlist);
   renderDashboard();
 }
 
@@ -765,9 +782,15 @@ document.addEventListener('click', function (e) {
 
   e.preventDefault();
   const url = link.href;
-  const win = window.open(url, '_blank', 'noopener,noreferrer');
-  if (!win || win.closed || typeof win.closed === 'undefined') {
-    window.top.location.href = url;
+  // No "noopener" feature here: it makes window.open() return null even on success, which used to
+  // trigger the fallback below and navigate the whole page as well. Sever the opener manually instead.
+  let win = null;
+  try {
+    win = window.open(url, '_blank');
+    if (win) win.opener = null;
+  } catch (_) { /* fall through to the fallback */ }
+  if (!win) {
+    try { window.top.location.href = url; } catch (_) { window.location.href = url; }
   }
 });
 
