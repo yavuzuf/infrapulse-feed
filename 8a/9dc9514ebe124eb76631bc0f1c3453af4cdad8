@@ -1,0 +1,19 @@
+config/domain.json
+  s_0ee992c01effdd::t_740b1291c67d80 311-326,328,363-377,444-445,447,489
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "8a9dc9514ebe124eb76631bc0f1c3453af4cdad8",
+  "prompts": {},
+  "sessions": {
+    "s_0ee992c01effdd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "12ee7ac5-8293-486c-af73-2009c0d074b0",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "UFUK YAVUZ <TCUYAVUZ@turkcell.entp.tgc>"
+    }
+  }
+}
