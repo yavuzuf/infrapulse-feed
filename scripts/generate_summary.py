@@ -20,14 +20,20 @@ SUMMARY_PATH = "data/summary.json"
 DEFAULT_MODEL = "gemini-3.5-flash-lite"
 API_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
-MAX_CANDIDATES = 40
 LOOKBACK_DAYS = 3
-MIN_ITEMS, MAX_ITEMS = 3, 5
+# Executive summary shape: exactly one top CVE plus three non-CVE business/technology stories.
+CVE_ITEMS = 1
+NEWS_ITEMS = 3
+TOTAL_ITEMS = CVE_ITEMS + NEWS_ITEMS
+CVE_CANDIDATES = 8
+NEWS_CANDIDATES = 32
 FIELD_LIMITS = {"headline": 140, "why": 400, "action": 300}
 
 SYSTEM_PROMPT = (
     "You are a senior infrastructure and technology analyst writing for C-level executives. "
-    "From the numbered news items provided, select ONLY the 3 to 5 most critical developments "
+    f"From the items provided, select exactly {TOTAL_ITEMS} developments: the single most critical "
+    f"CVE/vulnerability item, plus the {NEWS_ITEMS} most important NON-CVE news items "
+    "(releases, platform, cloud, AI, hardware, market or strategy developments) "
     "from a business and technology perspective. Summarize them in an Executive Summary format: "
     "concise, bullet-style, no jargon without context. Write in English. "
     "Use only facts present in the provided items; never invent details. "
@@ -40,8 +46,8 @@ RESPONSE_SCHEMA = {
     "properties": {
         "items": {
             "type": "ARRAY",
-            "minItems": MIN_ITEMS,
-            "maxItems": MAX_ITEMS,
+            "minItems": TOTAL_ITEMS,
+            "maxItems": TOTAL_ITEMS,
             "items": {
                 "type": "OBJECT",
                 "properties": {
@@ -76,12 +82,17 @@ def rank_key(item: dict):
 
 
 def select_candidates(news: list, today: datetime.date = None) -> list:
-    """Recent items first (fall back to the whole archive), ranked by exploitation/severity."""
+    """Top CVEs plus top non-CVE news, recent first (fall back to the archive), ranked by severity."""
     today = today or datetime.datetime.now(datetime.timezone.utc).date()
     cutoff = (today - datetime.timedelta(days=LOOKBACK_DAYS)).isoformat()
-    recent = [i for i in news if str(i.get("date", ""))[:10] >= cutoff]
-    pool = recent or news
-    return sorted(pool, key=rank_key, reverse=True)[:MAX_CANDIDATES]
+
+    def top(pool, limit):
+        recent = [i for i in pool if str(i.get("date", ""))[:10] >= cutoff]
+        return sorted(recent or pool, key=rank_key, reverse=True)[:limit]
+
+    cves = top([i for i in news if i.get("cveId")], CVE_CANDIDATES)
+    stories = top([i for i in news if not i.get("cveId")], NEWS_CANDIDATES)
+    return cves + stories
 
 
 def input_hash(candidates: list) -> str:
@@ -97,7 +108,8 @@ def build_user_prompt(candidates: list) -> str:
             meta.append(f"{c['cveId']} CVSS {c.get('cvssScore')}" + (" ACTIVELY EXPLOITED (CISA KEV)" if c.get("isKev") else ""))
         lines.append(f"[id={c['id']}] ({' | '.join(str(m) for m in meta if m)}) {c['headline']} - {str(c.get('summary', ''))[:300]}")
     return (
-        f"Select the {MIN_ITEMS}-{MAX_ITEMS} most critical items. For each give: a short headline, "
+        f"Select exactly {CVE_ITEMS} item that has a CVE id (the most critical one) and exactly {NEWS_ITEMS} items "
+        "that have NO CVE id. For each give: a short headline, "
         "'why' (why it matters to the business/technology, 1-2 sentences) and 'action' "
         "(recommended executive/ops action, 1 sentence).\n\nNEWS ITEMS:\n" + "\n".join(lines)
     )
@@ -159,8 +171,14 @@ def build_summary(model_output: dict, candidates: list, model: str, in_hash: str
             )
             items.append(entry)
             seen.add(src["id"])
-    if not (MIN_ITEMS <= len(items) <= MAX_ITEMS):
-        raise ValueError(f"model returned {len(items)} valid items, expected {MIN_ITEMS}-{MAX_ITEMS}")
+    cve_count = sum(1 for e in items if e.get("cveId"))
+    if len(items) != TOTAL_ITEMS or cve_count != CVE_ITEMS:
+        raise ValueError(
+            f"model returned {len(items)} valid items with {cve_count} CVEs; "
+            f"expected {TOTAL_ITEMS} items with exactly {CVE_ITEMS} CVE"
+        )
+    # Most critical CVE first, then the stories in the order the model ranked them.
+    items.sort(key=lambda e: not e.get("cveId"))
     return {
         "generatedAt": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "model": model,
