@@ -1,5 +1,7 @@
 const LIVE_FEED_JSON_URL =
   "https://raw.githubusercontent.com/yavuzuf/infrapulse-feed/main/data/news.json";
+const LIVE_SUMMARY_JSON_URL =
+  "https://raw.githubusercontent.com/yavuzuf/infrapulse-feed/main/data/summary.json";
 const LIVE_FEED_COMMIT_API_URL =
   "https://api.github.com/repos/yavuzuf/infrapulse-feed/commits?path=data/news.json&per_page=1";
 
@@ -678,11 +680,43 @@ async function fetchLatestFeedCommitTimestamp() {
   }
 }
 
+// LLM-written summary: every field is escaped, links come from the feed (never from the model).
+async function loadExecSummary() {
+  const box = document.getElementById('execSummary');
+  try {
+    const res = await fetch(LIVE_SUMMARY_JSON_URL + '?t=' + Date.now());
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const items = Array.isArray(data.items) ? data.items.slice(0, 5) : [];
+    if (!items.length) throw new Error('empty summary');
+
+    document.getElementById('execSummaryList').innerHTML = items.map(it => `
+      <li class="rounded-lg bg-slate-950/70 border border-slate-800 p-3.5 space-y-1.5">
+        <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono text-slate-400">
+          <span>${esc(it.category)}</span>
+          ${it.isKev ? '<span class="px-1.5 rounded bg-amber-500/20 text-amber-300">KEV</span>' : ''}
+          ${it.cveId ? `<span class="text-rose-300">${esc(it.cveId)}</span>` : ''}
+        </div>
+        <p class="text-sm font-semibold text-slate-100">${esc(it.headline)}</p>
+        <p class="text-xs text-slate-300"><span class="font-semibold text-slate-200">Why it matters:</span> ${esc(it.why)}</p>
+        <p class="text-xs text-sky-300"><span class="font-semibold">Action:</span> ${esc(it.action)}</p>
+        <a href="${safeUrl(it.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="inline-block text-[11px] text-slate-400 hover:text-sky-300 underline">${esc(it.sourceName)} &rarr;</a>
+      </li>`).join('');
+    const when = data.generatedAt ? formatIstanbulDateTime(data.generatedAt) : '';
+    document.getElementById('execSummaryMeta').textContent = `AI-generated${data.model ? ' · ' + data.model : ''}${when ? ' · ' + when : ''}`;
+    box.classList.remove('hidden');
+  } catch (err) {
+    console.warn('Executive summary unavailable:', err);
+    box.classList.add('hidden');
+  }
+}
+
 async function loadDailyFeed(isManual = false) {
   const badge = document.getElementById('feedSyncBadge');
   const syncIcon = document.getElementById('syncIcon');
   if (syncIcon) syncIcon.classList.add('animate-spin');
 
+  loadExecSummary();
   try {
     const [feedRes, commitIso] = await Promise.all([
       fetch(LIVE_FEED_JSON_URL + '?t=' + Date.now()),

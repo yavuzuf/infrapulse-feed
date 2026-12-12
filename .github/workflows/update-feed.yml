@@ -44,11 +44,22 @@ jobs:
       - name: Validate data/news.json (schema, categories, CVSS > 8.0)
         run: python scripts/validate_feed.py
 
+      - name: Generate executive summary (Gemini)
+        # Best effort: a quota/API failure must never block the feed update; the previous summary stays.
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # Optional repo variable to switch models without a code change.
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: python scripts/generate_summary.py
+
       - name: Commit and push updated feed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/news.json data/health.json
+          # summary.json may not exist yet if the Gemini step failed on the first run.
+          if [ -f data/summary.json ]; then git add data/summary.json; fi
           if ! git diff --staged --quiet; then
             TZ="Europe/Istanbul" git commit -m "chore: sync feed ($(date '+%Y-%m-%d %H:%M %Z'))"
             git push
