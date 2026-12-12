@@ -1,0 +1,58 @@
+scripts/domain_map.py
+  s_0ee992c01effdd::t_fbc0d549aefced 1-2,4,6-9,11-13,21,23-24
+scripts/pulse_config.py
+  s_0ee992c01effdd::t_4e86d34251579c 1-95
+config/domain.json
+  s_0ee992c01effdd::t_fa817c85e40142 1-748
+assets/tailwind.css
+  s_0ee992c01effdd::t_b7325278d1007e 1
+tests/test_summary.py
+  s_0ee992c01effdd::t_e9232571e98aa3 5,11-24
+scripts/init_topic.py
+  s_0ee992c01effdd::t_947a359b0062cd 1-142
+tests/test_collector.py
+  s_0ee992c01effdd::t_5a4439a9ad3424 56
+assets/config.js
+  s_0ee992c01effdd::t_b7325278d1007e 1-368
+scripts/fetch_infra_news.py
+  s_0ee992c01effdd::t_fbc0d549aefced 16,31-32,34-35,37-38,59,108,116,135,140,438,441,485-491,514
+  s_0ee992c01effdd::t_570d023b9a26ee 204
+scripts/generate_summary.py
+  s_0ee992c01effdd::t_305731a15b0221 120-122
+  s_0ee992c01effdd::t_570d023b9a26ee 18-23,30-33,40-46
+tests/test_config.py
+  s_0ee992c01effdd::t_5a4439a9ad3424 1-94
+scripts/build.js
+  s_0ee992c01effdd::t_b7325278d1007e 7-16
+scripts/validate_feed.py
+  s_0ee992c01effdd::t_570d023b9a26ee 3,6-10,13-15,53-54,56-57
+README.md
+  s_0ee992c01effdd::t_b8a59294ba5127 7-14,18,22
+assets/app.js
+  s_0ee992c01effdd::t_ed7b97a10236d3 1-8,10,16-52,55-60,76,128,144,147,160,191,201-203,319,334,337,339,355,462,524-525,529,550,682,752-777
+  s_0ee992c01effdd::t_ff1f24ee7bcfaa 293-297,303
+dist/index.html
+  s_0ee992c01effdd::t_b7325278d1007e 8,66,69,75,83,90,95,151,153,161,203,292-293,302-303,311,321-691
+  s_0ee992c01effdd::t_ed7b97a10236d3 692-699,701,707-726,729-751,767,819,835,838,851,882,892-894,1010,1025,1028,1030,1046,1153,1215-1216,1220,1241,1373,1443-1468
+  s_0ee992c01effdd::t_ff1f24ee7bcfaa 984-988,994
+index.html
+  s_0ee992c01effdd::t_b7325278d1007e 28,31,37,45,52,57,113,115,123,165,254-255,264-265,273,282
+schema/news.schema.json
+  s_0ee992c01effdd::t_5a4439a9ad3424 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e436179a81f62d6f80a6182808725a5f0dac9d95",
+  "prompts": {},
+  "sessions": {
+    "s_0ee992c01effdd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "12ee7ac5-8293-486c-af73-2009c0d074b0",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "UFUK YAVUZ <TCUYAVUZ@turkcell.entp.tgc>"
+    }
+  }
+}
