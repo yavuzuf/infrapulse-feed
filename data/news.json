@@ -380,6 +380,24 @@
     "takeaway": ""
   },
   {
+    "id": "a675d16eba89",
+    "headline": "EVE Online data breach exposes players' real-world identities",
+    "category": "Security",
+    "subTag": "Security Advisories",
+    "cveId": null,
+    "cvssScore": null,
+    "cvssVersion": null,
+    "isKev": false,
+    "sourceName": "BleepingComputer",
+    "sourceType": "Independent",
+    "sourceUrl": "https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
+    "severity": "Industry Trend",
+    "impactAuto": true,
+    "date": "2026-12-12",
+    "summary": "Icelandic video game developer Fenris Creations warns it suffered a data breach affecting EVE Online players that allows a threat actor to link their in-game characters to their real-world identities. [...]",
+    "takeaway": ""
+  },
+  {
     "id": "186e9ecc5eb6",
     "headline": "AI-powered cyberattacks can be disrupted by Tetris, Breakout",
     "category": "Security",
@@ -1515,24 +1533,6 @@
     "takeaway": ""
   },
   {
-    "id": "9602cc33e9ff",
-    "headline": "Unpatched critical orjson Python library flaws allow code execution",
-    "category": "Security",
-    "subTag": "Security Advisories",
-    "cveId": null,
-    "cvssScore": null,
-    "cvssVersion": null,
-    "isKev": false,
-    "sourceName": "BleepingComputer",
-    "sourceType": "Independent",
-    "sourceUrl": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/",
-    "severity": "Industry Trend",
-    "impactAuto": true,
-    "date": "2026-12-11",
-    "summary": "Multiple critical vulnerabilities in orjson, a popular Python library for processing JSON data, remain unpatched, and attackers could exploit them to escalate privileges, access sensitive information, and execute arbitrary code. [...]",
-    "takeaway": ""
-  },
-  {
     "id": "878e06236779",
     "headline": "Hackers Exploit Critical Vite Flaw to Deploy Havoc via Shellcode Hidden in Battery Chemistry Data",
     "category": "Security",
@@ -1986,6 +1986,24 @@
     "impactAuto": true,
     "date": "2026-12-11",
     "summary": "Modern software security has a scale problem, in addition to a visibility problem. Organizations today scan container images and find The post Why curated and hardened container images must be part of the software supply chain appeared first on The New Stack .",
+    "takeaway": ""
+  },
+  {
+    "id": "9602cc33e9ff",
+    "headline": "Unpatched critical orjson Python library flaws allow code execution",
+    "category": "Security",
+    "subTag": "Security Advisories",
+    "cveId": null,
+    "cvssScore": null,
+    "cvssVersion": null,
+    "isKev": false,
+    "sourceName": "BleepingComputer",
+    "sourceType": "Independent",
+    "sourceUrl": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/",
+    "severity": "Industry Trend",
+    "impactAuto": true,
+    "date": "2026-12-11",
+    "summary": "Multiple critical vulnerabilities in orjson, a popular Python library for processing JSON data, remain unpatched, and attackers could exploit them to escalate privileges, access sensitive information, and execute arbitrary code. [...]",
     "takeaway": ""
   },
   {
