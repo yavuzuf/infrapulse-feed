@@ -1,0 +1,32 @@
+tests/test_summary.py
+  s_0ee992c01effdd::t_272a6b0f035ea2 1-82
+index.html
+  s_0ee992c01effdd::t_9897520406e04e 92-100
+dist/index.html
+  s_0ee992c01effdd::t_9897520406e04e 8,130-138,323-324,1003-1033,1039
+assets/app.js
+  s_0ee992c01effdd::t_9897520406e04e 3-4,683-713,719
+assets/tailwind.css
+  s_0ee992c01effdd::t_9897520406e04e 1
+scripts/generate_summary.py
+  s_0ee992c01effdd::t_5b5f4b5dbdf52e 1-205
+.github/workflows/update-feed.yml
+  s_0ee992c01effdd::t_9897520406e04e 47-55
+  s_0ee992c01effdd::t_9c08dac46a1670 61-62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "75a2ae6000da3323496179a6195f0d1f819c272f",
+  "prompts": {},
+  "sessions": {
+    "s_0ee992c01effdd": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "12ee7ac5-8293-486c-af73-2009c0d074b0",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "UFUK YAVUZ <TCUYAVUZ@turkcell.entp.tgc>"
+    }
+  }
+}
