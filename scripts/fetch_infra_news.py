@@ -6,6 +6,7 @@ import re
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
 
 CISA_KEV_JSON_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
 NVD_API_URL = "https://services.nvd.nist.gov/rest/json/cves/2.0"
@@ -226,6 +227,36 @@ def classify_impact(headline: str, summary: str, source_type: str) -> str:
     return "Industry Trend"
 
 
+ATOM_NS = "{http://www.w3.org/2005/Atom}"
+
+
+def parse_entry_date(entry) -> str:
+    """Real publication date (YYYY-MM-DD, UTC) of an RSS/Atom entry, or today's date if none can be parsed."""
+    today = datetime.date.today()
+    for tag in ("pubDate", "published", "updated", "{http://purl.org/dc/elements/1.1/}date",
+                f"{ATOM_NS}published", f"{ATOM_NS}updated"):
+        el = entry.find(tag)
+        raw = (el.text or "").strip() if el is not None else ""
+        if not raw:
+            continue
+        parsed = None
+        try:
+            parsed = parsedate_to_datetime(raw)  # RFC 822 (RSS)
+        except (TypeError, ValueError, IndexError):
+            try:
+                parsed = datetime.datetime.fromisoformat(raw.replace("Z", "+00:00"))  # ISO 8601 (Atom)
+            except ValueError:
+                continue
+        if parsed is None:
+            continue
+        if parsed.tzinfo is not None:
+            parsed = parsed.astimezone(datetime.timezone.utc)
+        day = parsed.date()
+        # Never trust dates in the future (broken feeds)
+        return min(day, today).isoformat()
+    return today.isoformat()
+
+
 def parse_rss_items(category: str, sub_tag: str, source_name: str, source_type: str, url: str) -> list:
     items = []
     try:
@@ -269,7 +300,7 @@ def parse_rss_items(category: str, sub_tag: str, source_name: str, source_type: 
                     "sourceType": source_type,
                     "sourceUrl": link,
                     "severity": classify_impact(title, summary, source_type),
-                    "date": datetime.date.today().isoformat(),
+                    "date": parse_entry_date(entry),
                     "summary": summary or f"Recent engineering update from {source_name} in {category}.",
                     "takeaway": f"Review {source_name} details and validate operational impact in staging before production rollout.",
                 })

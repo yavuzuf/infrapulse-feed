@@ -10,7 +10,7 @@ Embed-Ready UI: Built as a self-contained index.html page (Tailwind CSS via CDN)
 2. Architecture & Working Principle
 The system separates data collection and persistence (GitHub) from presentation and filtering (browser):
 
-Scheduled or Manual Collection (.github/workflows/update-feed.yml): Runs on a daily cron schedule (0 5 * * * UTC, i.e., 08:00 TRT) or on-demand via workflow_dispatch, checking out main and running Python 3.12.
+Scheduled or Manual Collection (.github/workflows/update-feed.yml): Runs every 6 hours (0 */6 * * * UTC) or on-demand via workflow_dispatch, checking out main and running Python 3.12.
 
 Ingestion, Filtering & Rolling Archive (scripts/fetch_infra_news.py):
 
@@ -18,7 +18,7 @@ Pulls CISA KEV JSON and NVD API 2.0 CVEs, retaining only vulnerabilities with cv
 
 Parses RSS/Atom feeds across all 14 domains, normalizes entries with deterministic SHA-1 IDs, merges with existing data/news.json entries, deduplicates by id, and prunes items older than 30 days.
 
-Validation & Git Commit (update-feed.yml): Validates that data/news.json is a non-empty list with required fields and no CVEs with cvssScore less than or equal to 8.0, then commits and pushes data/news.json to main only when changes exist.
+Validation & Git Commit (update-feed.yml + scripts/validate_feed.py): Validates that data/news.json is a non-empty list with required fields and no CVEs with cvssScore less than or equal to 8.0, then commits and pushes data/news.json to main only when changes exist.
 
 Dynamic Browser Rendering (index.html): Contains no hardcoded advisory items; on load or when Sync Feed is clicked, it fetches data/news.json (cache-busted with ?t=...) from raw.githubusercontent.com and queries the latest commit timestamp for data/news.json from the GitHub Commits API, displaying it in Europe/Istanbul (TRT) on the header badge.
 

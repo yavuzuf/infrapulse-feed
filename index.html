@@ -510,6 +510,22 @@
       });
     }
 
+    // Feed content is third-party data: escape before inserting into HTML and only allow http(s) links.
+    function esc(value) {
+      return String(value ?? '').replace(/[&<>"']/g, ch => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+      ));
+    }
+
+    function safeUrl(value) {
+      try {
+        const u = new URL(String(value ?? ''), window.location.href);
+        return (u.protocol === 'https:' || u.protocol === 'http:') ? esc(u.href) : '#';
+      } catch (_) {
+        return '#';
+      }
+    }
+
     const impactCardStyles = {
       'Critical Patch': { hint: 'CVSS > 8.0', text: 'text-rose-300', num: 'text-rose-400', border: 'border-rose-950/80', active: 'border-rose-400 ring-1 ring-rose-400/60 bg-rose-950/40' },
       'Major Release':  { hint: 'New versions', text: 'text-indigo-300', num: 'text-indigo-400', border: 'border-indigo-950/70', active: 'border-indigo-400 ring-1 ring-indigo-400/60 bg-indigo-950/40' },
@@ -612,7 +628,7 @@
         const isSaved = state.watchlist.includes(item.id);
 
         const cvssBadge = item.cvssScore
-          ? `<span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">CVSS ${Number(item.cvssScore).toFixed(1)} (${item.cvssVersion || 'v3.1'})</span>`
+          ? `<span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">CVSS ${Number(item.cvssScore).toFixed(1)} (${esc(item.cvssVersion || 'v3.1')})</span>`
           : '';
         const kevBadge = item.isKev
           ? `<span class="px-2 py-0.5 rounded text-[11px] font-mono font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">CISA KEV</span>`
@@ -627,16 +643,16 @@
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="${catMeta.icon}" />
                     </svg>
-                    ${item.category}
+                    ${esc(item.category)}
                   </span>
                   <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-950 text-slate-300 border border-slate-800">
-                    ${item.subTag || item.category}
+                    ${esc(item.subTag || item.category)}
                   </span>
                   ${cvssBadge}
                   ${kevBadge}
                 </div>
 
-                <button onclick="toggleBookmark('${item.id}')"
+                <button onclick="toggleBookmark('${esc(item.id)}')"
                   class="p-1.5 rounded-lg border transition shrink-0 ${
                     isSaved
                       ? 'bg-amber-500/15 border-amber-500/40 text-amber-400'
@@ -650,14 +666,14 @@
               </div>
 
               <div class="flex items-center justify-between text-[11px] mb-2.5">
-                <span class="px-2 py-0.5 rounded font-medium border ${sevClass}">${item.severity || 'Update'}</span>
-                <span class="font-mono text-slate-500">${item.date || ''}</span>
+                <span class="px-2 py-0.5 rounded font-medium border ${sevClass}">${esc(item.severity || 'Update')}</span>
+                <span class="font-mono text-slate-500">${esc(item.date || '')}</span>
               </div>
 
               <h3 class="text-base font-bold leading-snug mb-2.5">
-                <a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer"
+                <a href="${safeUrl(item.sourceUrl)}" target="_blank" rel="noopener noreferrer"
                   class="text-slate-100 hover:text-sky-400 transition inline-flex items-start gap-1.5 group/link">
-                  <span>${item.headline}</span>
+                  <span>${esc(item.headline)}</span>
                   <svg class="w-3.5 h-3.5 mt-1 shrink-0 text-slate-500 group-hover/link:text-sky-400 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                   </svg>
@@ -665,22 +681,22 @@
               </h3>
 
               <p class="text-xs sm:text-[13px] text-slate-300 leading-relaxed mb-4">
-                ${item.summary}
+                ${esc(item.summary)}
               </p>
             </div>
 
             <div class="space-y-3 pt-3 border-t border-slate-800/90">
               <div class="rounded-lg bg-slate-950/90 border border-slate-800/90 p-2.5">
                 <p class="text-[11px] font-mono uppercase tracking-wider text-sky-400 mb-0.5">SRE Action Item</p>
-                <p class="text-xs text-slate-200 leading-snug">${item.takeaway}</p>
+                <p class="text-xs text-slate-200 leading-snug">${esc(item.takeaway)}</p>
               </div>
 
               <div class="flex items-center justify-between text-[11px] text-slate-400">
                 <span class="truncate pr-2">
-                  <strong class="text-slate-300 font-medium">${item.sourceName}</strong>
-                  <span class="text-slate-500"> · ${item.sourceType}</span>
+                  <strong class="text-slate-300 font-medium">${esc(item.sourceName)}</strong>
+                  <span class="text-slate-500"> · ${esc(item.sourceType)}</span>
                 </span>
-                <a href="${item.sourceUrl}" target="_blank" rel="noopener noreferrer"
+                <a href="${safeUrl(item.sourceUrl)}" target="_blank" rel="noopener noreferrer"
                   class="shrink-0 font-mono font-medium text-sky-400 hover:text-sky-300 inline-flex items-center gap-1">
                   <span>Read Source</span>
                   <span>↗</span>
