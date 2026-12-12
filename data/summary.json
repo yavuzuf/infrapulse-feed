@@ -1,0 +1,51 @@
+{
+  "generatedAt": "2026-12-12T18:04:49Z",
+  "model": "gemini-3.5-flash-lite",
+  "inputHash": "33ef2c25c822f51e",
+  "items": [
+    {
+      "id": "b7c6f80d9d15",
+      "headline": "Critical Authentication Vulnerability in Fortinet Products",
+      "why": "An active, high-severity authentication bypass in Fortinet FortiAnalyzer and FortiManager versions poses severe risks of unauthorized network access and potential system compromise.",
+      "action": "Immediately apply the official security patches or mitigation guidelines provided by Fortinet for all vulnerable FortiAnalyzer and FortiManager deployments.",
+      "category": "Networking",
+      "sourceName": "NIST NVD + CISA KEV",
+      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-147577",
+      "cveId": "CVE-2026-147577",
+      "isKev": true
+    },
+    {
+      "id": "8c69b14b851c",
+      "headline": "Active Code Injection Flaw in .NET Framework",
+      "why": "Unauthenticated attackers can exploit a code injection vulnerability over the network in the .NET Framework, leading to potential arbitrary code execution.",
+      "action": "Review and deploy the latest security updates released by Microsoft to address this critical .NET Framework vulnerability.",
+      "category": "OS",
+      "sourceName": "NIST NVD + CISA KEV",
+      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-142748",
+      "cveId": "CVE-2026-142748",
+      "isKev": true
+    },
+    {
+      "id": "71bb77b44247",
+      "headline": "Remote Code Execution Risk in F5 BIG-IP APM",
+      "why": "Provisioned BIG-IP APM systems with configured VDI profiles are susceptible to unauthenticated remote code execution via undisclosed traffic management requests.",
+      "action": "Disable affected VDI profiles or apply the necessary patches from F5 to secure the Traffic Management Microkernel against RCE.",
+      "category": "Networking",
+      "sourceName": "NIST NVD + CISA KEV",
+      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-145717",
+      "cveId": "CVE-2026-145717",
+      "isKev": true
+    },
+    {
+      "id": "b17ab83caa8b",
+      "headline": "Insecure Default Database Credentials in Letta",
+      "why": "Letta versions up to 0.16.8 ship with a default PostgreSQL configuration exposing the database superuser on port 5432 with default credentials, allowing remote attackers to access tenant data and run OS commands.",
+      "action": "Update Letta to a secure version and immediately change default PostgreSQL database credentials and restrict network exposure.",
+      "category": "Databases",
+      "sourceName": "NIST NVD",
+      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-150649",
+      "cveId": "CVE-2026-150649",
+      "isKev": false
+    }
+  ]
+}
