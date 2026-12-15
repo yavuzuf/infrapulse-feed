@@ -1,215 +1,215 @@
 {
-  "generatedAt": "2026-12-14T10:45:10+00:00",
+  "generatedAt": "2026-12-15T02:04:24+00:00",
   "sources": {
     "AWS News Blog / Cloud": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "Ars Technica / Hardware": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "BleepingComputer / Security": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "Blocks & Files / Storage": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "CISA KEV": {
       "ok": true,
       "items": 1826,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "CNCF Blog / Containers": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "Data Center Dynamics / Datacenter": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "Data Center Knowledge / Datacenter": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "Google Cloud Blog / Cloud": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "Inside Java / Middleware": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "Mike Dietrich / Databases": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "MongoDB Blog / Databases": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "NGINX Blog / Middleware": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "NIST NVD": {
       "ok": true,
       "items": 60,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "NVIDIA Technical Blog / Hardware": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "ORACLE-BASE / Databases": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "OpenTelemetry Blog / Observability": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "OpenTofu Blog / Automation/IaC": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "Packet Pushers / Networking": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "PostgreSQL News / Databases": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "Prometheus Blog / Observability": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "ServeTheHome / OS": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "StorageNewsletter / Backup/DR": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "The Hacker News / Security": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "The New Stack / Containers": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "The New Stack / Middleware": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "The New Stack AI / AI": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "The New Stack DevOps / Automation/IaC": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "The Register / OS": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     },
     "WebLogic Kubernetes Operator / Middleware": {
       "ok": true,
       "items": 6,
       "error": null,
       "consecutiveFailures": 0,
-      "lastSuccess": "2026-12-14T10:45:10+00:00"
+      "lastSuccess": "2026-12-15T02:04:24+00:00"
     }
   }
 }
