@@ -1,49 +1,49 @@
 {
-  "generatedAt": "2026-12-15T02:04:31Z",
+  "generatedAt": "2026-12-16T02:33:57Z",
   "model": "gemini-3.5-flash-lite",
-  "inputHash": "45b05205aaca360c",
+  "inputHash": "be6331de189084c0",
   "items": [
     {
-      "id": "57243dd014c6",
-      "headline": "TOTOLINK A950RG Remote Stack-Based Buffer Overflow Vulnerability",
-      "why": "A critical stack-based buffer overflow vulnerability exists in the TOTOLINK A950RG firmware via the /bin/cste_sub file, carrying a maximum CVSS score of 10.0. Since a public exploit is available and attacks can be executed remotely, unpatched devices face severe exposure to system compromise.",
-      "action": "Immediately disconnect or patch affected TOTOLINK A950RG devices running vulnerable firmware versions.",
-      "category": "Security",
-      "sourceName": "NIST NVD",
-      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-150795",
-      "cveId": "CVE-2026-150795",
-      "isKev": false
-    },
-    {
-      "id": "eb5a61b1d680",
-      "headline": "AWS Ops Agent for FinOps Preview Launch",
-      "why": "AWS has introduced a preview of the AWS Ops Agent for FinOps, enabling organizations to analyze cross-organization costs within AWS Organizations and query resource-level cost data using natural language. This capability provides engineering and finance teams with streamlined, direct visibility into cloud spending.",
-      "action": "Evaluate the preview agent to determine how natural language cost querying can improve your organization's cloud financial management.",
-      "category": "Cloud",
-      "sourceName": "AWS News Blog",
-      "sourceUrl": "https://aws.amazon.com/blogs/aws/aws-ops-agent-for-finops-preview-analyze-costs-across-your-organization-in-aws-organizations-and-ask-cost-questions-from-aws-ops-agent/",
-      "cveId": null,
-      "isKev": false
-    },
-    {
-      "id": "b6687ca98af0",
-      "headline": "GKE Granular NAT for Predictable Egress IPs",
-      "why": "Google Kubernetes Engine now offers granular NAT to provide predictable source IP addresses for every namespace without requiring proxy fleets. This simplifies integration with external partner APIs, payment processors, and regulated on-premises databases that rely on strict firewall allowlists.",
-      "action": "Review namespace egress requirements to determine where GKE granular NAT can eliminate proxy overhead for external allowlists.",
-      "category": "Cloud",
-      "sourceName": "Google Cloud Blog",
-      "sourceUrl": "https://cloud.google.com/blog/products/networking/gke-granular-nat/",
-      "cveId": null,
-      "isKev": false
-    },
-    {
-      "id": "0635f5d22407",
-      "headline": "Windows Server 2016 and Windows 10 LTSC 2021 End of Support",
-      "why": "Microsoft has announced that Windows Server 2016 and Windows 10 LTSC 2021 will reach their end of support next month, exposing systems to unpatched vulnerabilities unless action is taken. While paid security updates are available for up to three years, operating unsupported software introduces severe compliance and security risks.",
-      "action": "Audit your infrastructure for affected operating systems and plan immediate upgrades or enroll in paid security update programs.",
+      "id": "27aaff425118",
+      "headline": "Critical Authentication Bypass in VMware vCenter",
+      "why": "VMware vCenter contains an actively exploited authentication bypass vulnerability in the VMware Directory Service with a CVSS score of 9.8, posing severe risks to virtualization infrastructure. Unauthorized attackers can compromise affected enterprise environments.",
+      "action": "Immediately apply the official patches provided by Broadcom for VMware vCenter Server version 9.1.x.x.",
       "category": "OS",
-      "sourceName": "The Register",
-      "sourceUrl": "https://www.theregister.com/software/2026/12/14/windows-server-2016-win-10-ltsc-2021-reach-end-of-support-next-month-says-microsoft/5316490",
+      "sourceName": "NIST NVD + CISA KEV",
+      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-123903",
+      "cveId": "CVE-2026-123903",
+      "isKev": true
+    },
+    {
+      "id": "1ca1b0eefe0d",
+      "headline": "Redsys Payment Gateway Breach Exposes 500,000 Cards",
+      "why": "Spanish payment processor Redsys suffered a breach of its e-commerce payment gateway that exposed data for 500,000 payment cards, highlighting critical third-party supply-chain risks in financial ecosystems. Such incidents can result in severe financial liabilities and regulatory scrutiny.",
+      "action": "Review payment gateway dependencies and verify third-party vendor security postures and incident response readiness.",
+      "category": "Security",
+      "sourceName": "BleepingComputer",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
+      "cveId": null,
+      "isKev": false
+    },
+    {
+      "id": "2eea69bfab7b",
+      "headline": "AI-Powered Supply-Chain Attack Compromises DEUTZ SerDia",
+      "why": "Attackers hijacked the update infrastructure for DEUTZ SerDia diagnostic software using an AI-powered attack, affecting hundreds of organizations by delivering information-stealing malware. This demonstrates a sophisticated escalation in supply-chain threats targeting specialized operational software.",
+      "action": "Audit software update mechanisms and inspect diagnostic tools for potential compromise or unauthorized modifications.",
+      "category": "Security",
+      "sourceName": "BleepingComputer",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/ai-powered-attack-hijacked-deutz-serdia-updates-to-push-infostealer/",
+      "cveId": null,
+      "isKev": false
+    },
+    {
+      "id": "4b7429f01a5e",
+      "headline": "Hostile Harbor Phishing Kit Hijacks Microsoft 365 Accounts",
+      "why": "The Hostile Harbor phishing kit has automated the takeover of 2,800 Microsoft 365 accounts across 265 organizations, establishing persistence in mere seconds. This scale of automated credential harvesting threatens corporate data integrity and identity governance.",
+      "action": "Enforce robust multi-factor authentication policies and review active sessions for signs of unauthorized persistence.",
+      "category": "Security",
+      "sourceName": "BleepingComputer",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/hostile-harbor-phishing-kit-hijacks-microsoft-365-accounts-in-seconds/",
       "cveId": null,
       "isKev": false
     }
