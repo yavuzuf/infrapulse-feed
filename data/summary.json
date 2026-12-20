@@ -1,35 +1,24 @@
 {
-  "generatedAt": "2026-12-20T12:35:53Z",
+  "generatedAt": "2026-12-20T21:47:57Z",
   "model": "gemini-3.5-flash-lite",
-  "inputHash": "9d2a6a06002c4a21",
+  "inputHash": "544fe21da38ae23a",
   "items": [
     {
-      "id": "992abb59e82f",
-      "headline": "TOTOLINK X6000R Remote Authentication Bypass Vulnerability",
-      "why": "A critical CVSS 10.0 vulnerability exists in the TOTOLINK X6000R allowing remote attackers to manipulate VPN account configuration functions without authentication. This poses a severe risk of unauthorized remote access to network infrastructure.",
-      "action": "Immediately restrict management access to trusted networks and apply available vendor patches or disable affected VPN configuration components.",
+      "id": "677283191954",
+      "headline": "TRENDnet TEW-921DAP Remote Command Injection Vulnerability",
+      "why": "A high-severity remote OS command injection vulnerability (CVE-2026-155980, CVSS 10.0) exists in the handle_request function of ezmesh_connect.lua, allowing remote attackers to compromise affected router devices.",
+      "action": "Immediately apply available vendor patches or isolate affected TRENDnet TEW-921DAP devices from the network.",
       "category": "Security",
       "sourceName": "NIST NVD",
-      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-155295",
-      "cveId": "CVE-2026-155295",
-      "isKev": false
-    },
-    {
-      "id": "68f9d0dd38f9",
-      "headline": "Meta Launches Muse Glimmer 1.5 Local Coding Model",
-      "why": "Meta released Muse Glimmer 1.5, a dense 30B open-weight model allowing enterprises to run Haiku-level coding capabilities locally on hardware like Mac. This offers engineering teams a powerful, privacy-preserving tool for local AI development.",
-      "action": "Evaluate the new local model for integration into developer workflows to reduce reliance on external cloud APIs and enhance code privacy.",
-      "category": "Middleware",
-      "sourceName": "The New Stack",
-      "sourceUrl": "https://thenewstack.io/meta-muse-glimmer-1-5-local/",
-      "cveId": null,
+      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-155980",
+      "cveId": "CVE-2026-155980",
       "isKev": false
     },
     {
       "id": "009ec85f9c1d",
-      "headline": "Threat Actors Distribute Malware via Fake Bug Fixes in AI Repositories",
-      "why": "Attackers are exploiting popular developer tools by replying to GitHub bug reports in OpenAI Codex and Anthropic Claude Code repositories with tailored fake fixes containing malicious PowerShell commands. This directly targets developers with supply-chain attacks during troubleshooting.",
-      "action": "Instruct engineering teams to rigorously review and independently verify all community-submitted code snippets, scripts, and bug fixes before execution.",
+      "headline": "Fake Fixes in GitHub Issues Target AI Tools",
+      "why": "Threat actors are replying to bug reports on popular AI repositories like OpenAI Codex and Anthropic Claude Code with tailored fake fixes that trick users into running a PowerShell command to install malware.",
+      "action": "Warn development teams to independently verify all community-provided code fixes and avoid executing unverified PowerShell snippets.",
       "category": "Security",
       "sourceName": "BleepingComputer",
       "sourceUrl": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
@@ -39,11 +28,22 @@
     {
       "id": "643682dec2f5",
       "headline": "FreshBooks Takes Accounting Platform Offline Following Security Threat",
-      "why": "Cloud-based accounting platform FreshBooks suffered an operational disruption lasting over 24 hours after taking systems offline due to a security threat. Such incidents underscore the business continuity risks tied to SaaS vendor security posture.",
-      "action": "Review third-party SaaS dependency risk management strategies and verify incident response SLA terms with critical cloud vendors.",
+      "why": "Cloud-based accounting and invoicing platform FreshBooks took its systems offline following a detected security threat, disrupting customer access for more than 24 hours and posing potential operational risks.",
+      "action": "Monitor vendor communications for restoration updates and review contingency plans for disrupted cloud-based billing dependencies.",
       "category": "Security",
       "sourceName": "BleepingComputer",
       "sourceUrl": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/",
+      "cveId": null,
+      "isKev": false
+    },
+    {
+      "id": "cdbac566ede7",
+      "headline": "Polish Energy Giants Hit by Cyberattacks Disrupting Operations",
+      "why": "Major Polish energy firms Orlen and Tauron experienced cyberattacks that disrupted gas station sales operations and potentially compromised internal data, highlighting ongoing sector-wide threats.",
+      "action": "Review threat intelligence regarding critical infrastructure attacks and verify resilience measures across energy and operational technology environments.",
+      "category": "Security",
+      "sourceName": "BleepingComputer",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
       "cveId": null,
       "isKev": false
     }
