@@ -13,7 +13,7 @@
     "sourceUrl": "https://cloud.google.com/blog/topics/hybrid-cloud/high-side-devx-with-antigravity-on-google-distributed-cloud/",
     "severity": "Feature Update",
     "impactAuto": true,
-    "date": "2026-12-19",
+    "date": "2026-12-20",
     "summary": "Recent engineering update from Google Cloud Blog in Cloud.",
     "takeaway": ""
   },
@@ -31,7 +31,7 @@
     "sourceUrl": "https://cloud.google.com/blog/topics/hybrid-cloud/develop-for-behind-the-air-gap-with-gdc-sandbox/",
     "severity": "Feature Update",
     "impactAuto": true,
-    "date": "2026-12-19",
+    "date": "2026-12-20",
     "summary": "Recent engineering update from Google Cloud Blog in Cloud.",
     "takeaway": ""
   },
@@ -3599,6 +3599,23 @@
     "takeaway": "Verify exposure for CVE-2026-33562 (CVSS 8.8) and apply vendor patches immediately."
   },
   {
+    "id": "d9c52fe2651a",
+    "headline": "CVE-2026-41638 (CVSS 8.8): A privilege escalation vulnerability exists in the S03apps functionality of Econolite Coba...",
+    "category": "Security",
+    "subTag": "Security Advisories · CVSS 8.8",
+    "cveId": "CVE-2026-41638",
+    "cvssScore": 8.8,
+    "cvssVersion": "v3.1",
+    "isKev": false,
+    "sourceName": "NIST NVD",
+    "sourceType": "Vendor",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-41638",
+    "severity": "Critical Patch",
+    "date": "2026-12-16",
+    "summary": "A privilege escalation vulnerability exists in the S03apps functionality of Econolite Cobalt 03.02.20. A specially crafted file can lead to privilege escalation. An attacker can upload a malicious file to trigger this vulnerability.",
+    "takeaway": "Verify exposure for CVE-2026-41638 (CVSS 8.8) and apply vendor patches immediately."
+  },
+  {
     "id": "3ecfaf422c1d",
     "headline": "CVE-2022-26771 (CVSS 8.4): A memory corruption issue was addressed with improved state management. This issue is fixe...",
     "category": "Security",
@@ -3937,23 +3954,6 @@
     "date": "2026-12-16",
     "summary": "A vulnerability in the VPN web server of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to execute arbitrary code on an affected device. This vulnerability is due to improper handling of an internal buffer. An attacker Listed in CISA KEV (due 2026-12-19).",
     "takeaway": "Verify exposure for CVE-2026-131524 (CVSS 10.0) and apply vendor patches immediately."
-  },
-  {
-    "id": "d9c52fe2651a",
-    "headline": "CVE-2026-41638 (CVSS 8.8): A privilege escalation vulnerability exists in the S03apps functionality of Econolite Coba...",
-    "category": "Security",
-    "subTag": "Security Advisories · CVSS 8.8",
-    "cveId": "CVE-2026-41638",
-    "cvssScore": 8.8,
-    "cvssVersion": "v3.1",
-    "isKev": false,
-    "sourceName": "NIST NVD",
-    "sourceType": "Vendor",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-41638",
-    "severity": "Critical Patch",
-    "date": "2026-12-16",
-    "summary": "A privilege escalation vulnerability exists in the S03apps functionality of Econolite Cobalt 03.02.20. A specially crafted file can lead to privilege escalation. An attacker can upload a malicious file to trigger this vulnerability.",
-    "takeaway": "Verify exposure for CVE-2026-41638 (CVSS 8.8) and apply vendor patches immediately."
   },
   {
     "id": "a2ee577a1383",
@@ -13873,24 +13873,6 @@
     "impactAuto": true,
     "date": "2026-11-20",
     "summary": "The Upgrade Dev team does an amazing job. At DOAG conference this week in Nuernberg, Daniel and I realized again how popular AutoUpgrade&#8217;s ability to download patches has become. It does not solve every problem &#8211; but many problems no other tool is able to tackle, in a very simple and straight-forward way wi",
-    "takeaway": ""
-  },
-  {
-    "id": "aeaac4be9e91",
-    "headline": "Groundcover Investigations lets engineers steer AI SRE agents",
-    "category": "Automation/IaC",
-    "subTag": "Platform Eng",
-    "cveId": null,
-    "cvssScore": null,
-    "cvssVersion": null,
-    "isKev": false,
-    "sourceName": "The New Stack DevOps",
-    "sourceType": "Independent",
-    "sourceUrl": "https://thenewstack.io/groundcover-ai-incident-investigations/",
-    "severity": "Industry Trend",
-    "impactAuto": true,
-    "date": "2026-11-19",
-    "summary": "Groundcover, the eBPF-based observability startup, has introduced Investigations, giving agents and engineers one place to collaborate on incident response in The post Groundcover Investigations lets engineers steer AI SRE agents appeared first on The New Stack .",
     "takeaway": ""
   }
 ]
