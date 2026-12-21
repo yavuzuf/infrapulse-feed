@@ -1,49 +1,49 @@
 {
-  "generatedAt": "2026-12-20T21:47:57Z",
+  "generatedAt": "2026-12-21T05:54:04Z",
   "model": "gemini-3.5-flash-lite",
-  "inputHash": "544fe21da38ae23a",
+  "inputHash": "0451e1e534208414",
   "items": [
     {
-      "id": "677283191954",
-      "headline": "TRENDnet TEW-921DAP Remote Command Injection Vulnerability",
-      "why": "A high-severity remote OS command injection vulnerability (CVE-2026-155980, CVSS 10.0) exists in the handle_request function of ezmesh_connect.lua, allowing remote attackers to compromise affected router devices.",
-      "action": "Immediately apply available vendor patches or isolate affected TRENDnet TEW-921DAP devices from the network.",
+      "id": "47ac3d76ac58",
+      "headline": "Acronis Backup Plugin Local Privilege Escalation",
+      "why": "This high-severity local privilege escalation flaw in the Acronis Backup plugin for cPanel and WHM is actively exploited in the wild, posing severe risks to Linux hosting infrastructure.",
+      "action": "Immediately update the Acronis Backup plugin for cPanel and WHM to build 1.9.3.1039 or later.",
+      "category": "Backup/DR",
+      "sourceName": "NIST NVD + CISA KEV",
+      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-152070",
+      "cveId": "CVE-2026-152070",
+      "isKev": true
+    },
+    {
+      "id": "7f1d3528be24",
+      "headline": "Critical Keycloak Authentication Bypass Flaw",
+      "why": "A critical authentication bypass in Keycloak is reportedly under active exploitation, allowing threat actors to hijack user and administrator accounts without valid passwords or multi-factor authentication.",
+      "action": "Review Keycloak authentication logs for suspicious access and apply available vendor patches immediately.",
       "category": "Security",
-      "sourceName": "NIST NVD",
-      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-155980",
-      "cveId": "CVE-2026-155980",
+      "sourceName": "BleepingComputer",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/critical-keycloak-flaw-reportedly-exploited-to-hijack-accounts/",
+      "cveId": null,
+      "isKev": false
+    },
+    {
+      "id": "675e600d1a9d",
+      "headline": "Konami Store Data Breach Impacts Millions",
+      "why": "Konami disclosed that unauthorized parties accessed online store systems exposing user account data dating back to 2003, impacting up to 2.24 million accounts.",
+      "action": "Notify affected customers and conduct a thorough review of legacy account database access controls and monitoring.",
+      "category": "Security",
+      "sourceName": "BleepingComputer",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
+      "cveId": null,
       "isKev": false
     },
     {
       "id": "009ec85f9c1d",
-      "headline": "Fake Fixes in GitHub Issues Target AI Tools",
-      "why": "Threat actors are replying to bug reports on popular AI repositories like OpenAI Codex and Anthropic Claude Code with tailored fake fixes that trick users into running a PowerShell command to install malware.",
-      "action": "Warn development teams to independently verify all community-provided code fixes and avoid executing unverified PowerShell snippets.",
+      "headline": "Fake Fixes in Developer Repositories Push Malware",
+      "why": "Threat actors are targeting open-source communities by replying to GitHub bug reports in major repositories with malicious PowerShell commands disguised as troubleshooting fixes.",
+      "action": "Warn development teams to avoid executing untrusted terminal commands or scripts found in community bug tracker comments.",
       "category": "Security",
       "sourceName": "BleepingComputer",
       "sourceUrl": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
-      "cveId": null,
-      "isKev": false
-    },
-    {
-      "id": "643682dec2f5",
-      "headline": "FreshBooks Takes Accounting Platform Offline Following Security Threat",
-      "why": "Cloud-based accounting and invoicing platform FreshBooks took its systems offline following a detected security threat, disrupting customer access for more than 24 hours and posing potential operational risks.",
-      "action": "Monitor vendor communications for restoration updates and review contingency plans for disrupted cloud-based billing dependencies.",
-      "category": "Security",
-      "sourceName": "BleepingComputer",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/freshbooks-takes-accounting-platform-offline-after-security-threat/",
-      "cveId": null,
-      "isKev": false
-    },
-    {
-      "id": "cdbac566ede7",
-      "headline": "Polish Energy Giants Hit by Cyberattacks Disrupting Operations",
-      "why": "Major Polish energy firms Orlen and Tauron experienced cyberattacks that disrupted gas station sales operations and potentially compromised internal data, highlighting ongoing sector-wide threats.",
-      "action": "Review threat intelligence regarding critical infrastructure attacks and verify resilience measures across energy and operational technology environments.",
-      "category": "Security",
-      "sourceName": "BleepingComputer",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/polish-energy-giants-hit-by-cyberattacks-disrupting-gas-station-sales/",
       "cveId": null,
       "isKev": false
     }
