@@ -1,49 +1,49 @@
 {
-  "generatedAt": "2026-12-21T15:43:00Z",
+  "generatedAt": "2026-12-22T00:48:10Z",
   "model": "gemini-3.5-flash-lite",
-  "inputHash": "5a633526eb1ba9d8",
+  "inputHash": "9e44de1be0274e20",
   "items": [
     {
-      "id": "d32d42556a9f",
-      "headline": "Critical Mitel MiCollab Arbitrary File Upload Vulnerability Actively Exploited",
-      "why": "CVE-2026-146868 carries a CVSS score of 9.9 and is actively exploited in the wild, allowing authenticated attackers to upload crafted files via the MiCollab Client Service.",
-      "action": "Immediately apply available vendor patches or mitigations for the Mitel MiCollab Client Service component.",
+      "id": "ac104561b489",
+      "headline": "Linksys MR6350 OS Command Injection Vulnerability",
+      "why": "This critical CVE-2026-155989 vulnerability allows remote attackers to execute operating system commands via the /usr/sbin/sct_server file, posing a severe risk to network infrastructure. Publicly available exploits increase the urgency for remediation.",
+      "action": "Apply available firmware patches immediately and restrict remote administrative access to vulnerable routers.",
       "category": "Security",
-      "sourceName": "NIST NVD + CISA KEV",
-      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-146868",
-      "cveId": "CVE-2026-146868",
-      "isKev": true
+      "sourceName": "NIST NVD",
+      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-155989",
+      "cveId": "CVE-2026-155989",
+      "isKev": false
     },
     {
-      "id": "e7da69278744",
-      "headline": "Coinbase Customer KYC Data Exposed via Third-Party Breach",
-      "why": "Attackers breached identity verification provider AU10TIX and stole sensitive customer Know Your Customer (KYC) verification information from Coinbase, posing serious privacy and security risks.",
-      "action": "Notify affected customers and review third-party vendor security and access controls.",
+      "id": "e322d4dbdf55",
+      "headline": "Yazio Data Breach Exposes Millions of User Records",
+      "why": "The calorie-tracking app Yazio suffered an internal data analytics environment breach, exposing the personal information of over 26.5 million users. This highlights the ongoing risks associated with third-party and internal data analytics security postures.",
+      "action": "Audit internal data analytics pipelines and ensure comprehensive monitoring for unauthorized data access.",
       "category": "Security",
       "sourceName": "BleepingComputer",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/coinbase-data-breach-exposes-customer-kyc-verification-information/",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/",
+      "cveId": null,
+      "isKev": false
+    },
+    {
+      "id": "37bd421ecab5",
+      "headline": "Ivanti Suspends Cloud ITSM After Credential Breach",
+      "why": "Ivanti took its cloud-hosted IT Service Management service offline after attackers utilized stolen customer credentials to access Microsoft 365 environments. This incident demonstrates how compromised credentials across shared platforms can directly cascade into customer networks.",
+      "action": "Review and rotate credentials shared with third-party service providers and enforce robust multi-factor authentication.",
+      "category": "Security",
+      "sourceName": "The Hacker News",
+      "sourceUrl": "https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html",
       "cveId": null,
       "isKev": false
     },
     {
       "id": "09e765ecaa0f",
-      "headline": "Thousands of Fake AI Agent Skills Flood Directory to Spread Windows Infostealer",
-      "why": "A malicious campaign flooded the skills.sh AI skill directory with thousands of fake coding agent skills designed to install an information stealer on Windows environments.",
-      "action": "Audit and restrict the integration of unverified third-party AI agent skills and directories within development workflows.",
+      "headline": "Fake AI Agent Skills Flood Directory to Spread Infostealers",
+      "why": "Nearly 5,000 fraudulent skills for AI coding agents were discovered on skills.sh, designed to distribute information-stealing malware to Windows environments. This supply chain threat targets developers utilizing automated AI agent directories.",
+      "action": "Restrict developer environments from installing unverified AI agent skills and implement rigorous software supply chain scanning.",
       "category": "Security",
       "sourceName": "The Hacker News",
       "sourceUrl": "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
-      "cveId": null,
-      "isKev": false
-    },
-    {
-      "id": "edfd8f9140ac",
-      "headline": "FBI Exposes North Korea-Linked Fake Blockchain Firm Targeting DevOps Employees",
-      "why": "North Korea-linked threat actors are orchestrating sophisticated social engineering campaigns targeting developer operations personnel at cryptocurrency and blockchain companies.",
-      "action": "Conduct targeted security awareness training for DevOps teams regarding fake hiring campaigns and untrusted code contributions.",
-      "category": "Security",
-      "sourceName": "The Hacker News",
-      "sourceUrl": "https://thehackernews.com/2026/12/fbi-exposes-north-korea-linked-fake.html",
       "cveId": null,
       "isKev": false
     }
