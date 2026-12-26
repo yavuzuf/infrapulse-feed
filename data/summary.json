@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-26T13:24:18Z",
+  "generatedAt": "2026-12-26T22:01:49Z",
   "model": "gemini-3.5-flash-lite",
-  "inputHash": "d023e699b9bb354f",
+  "inputHash": "e3d25ae58611e5ae",
   "items": [
     {
       "id": "3312bb6f124a",
       "headline": "Movable Type and PowerCMS OS Command Injection Vulnerability",
-      "why": "Movable Type and PowerCMS contain an OS command injection vulnerability via mt-wizard.cgi that allows remote unauthenticated attackers to execute arbitrary OS commands, posing a severe risk to corporate infrastructure. This vulnerability is actively exploited in the wild and tracked under CISA KEV.",
-      "action": "Immediately apply the required patches or follow mitigation guidelines before the CISA compliance deadline.",
+      "why": "This actively exploited vulnerability (CVE-2026-125615) carries a maximum CVSS score of 9.8 and allows remote unauthenticated attackers to execute arbitrary OS commands. Because it is listed in the CISA KEV catalog with a strict remediation deadline, unpatched systems face an immediate risk of complete compromise.",
+      "action": "Immediately apply vendor patches or mitigations for Movable Type and PowerCMS before the CISA compliance deadline.",
       "category": "Security",
       "sourceName": "NIST NVD + CISA KEV",
       "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-125615",
@@ -16,9 +16,9 @@
     },
     {
       "id": "348abb3dbdb8",
-      "headline": "Cloudflare Enters $8.6+ Billion Agreement for AI Compute Infrastructure",
-      "why": "Cloudflare signed a significant seven-year agreement valued at over $8.6 billion with a leading US-based AI company, which includes a $7.9 billion contract for CPU compute infrastructure. This massive strategic deal highlights the growing scale of infrastructure investments required to power advanced enterprise AI applications.",
-      "action": "Monitor enterprise networking and compute cost structures to align with rapid market shifts driven by large-scale AI infrastructure deals.",
+      "headline": "Cloudflare Announces $8.6+ Billion Infrastructure Agreement",
+      "why": "Cloudflare has entered into a major seven-year strategic agreement worth over $8.6 billion with a leading US-based AI company. This massive capital commitment heavily impacts cloud compute capacity and long-term AI infrastructure market dynamics.",
+      "action": "Evaluate how this multi-billion dollar compute capacity expansion impacts your organization's cloud and AI vendor strategy.",
       "category": "Backup/DR",
       "sourceName": "StorageNewsletter",
       "sourceUrl": "https://www.storagenewsletter.com/2026/12/23/cloudflare-announces-8-6-billion-agreement-with-leading-ai-company/",
@@ -26,24 +26,24 @@
       "isKev": false
     },
     {
-      "id": "36ece1b8bc57",
-      "headline": "Singapore Healthcare Data Breach Impacts 1.1 Million People",
-      "why": "Singapore's NHG Health experienced a major data breach exposing personal information for approximately 1.1 million individuals, with officials noting the potential use of AI tools by attackers. This underscores the escalating sophistication of threat vectors targeting sensitive healthcare data repositories.",
-      "action": "Review organizational data protection policies and enhance defenses against AI-assisted cyberattacks targeting sensitive records.",
+      "id": "23475db61b38",
+      "headline": "Coinbase Confirms Christmas Day Platform Exploit",
+      "why": "Coinbase confirmed that threat actors successfully exploited a deposit processing vulnerability on Christmas Day, resulting in millions in stolen funds. This incident highlights the ongoing financial and operational risks targeting cryptocurrency platforms.",
+      "action": "Review deposit processing logic and transaction verification pipelines to protect against similar exploit vectors.",
       "category": "Security",
       "sourceName": "BleepingComputer",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
       "cveId": null,
       "isKev": false
     },
     {
-      "id": "9d9a97d18e54",
-      "headline": "PaperCut NG and MF Servers Targeted in AI-Assisted Zero-Day Attacks",
-      "why": "PaperCut issued warnings that malicious actors are actively leveraging AI tools to exploit complex chains of zero-day vulnerabilities in internet-facing print management servers. This trend demonstrates how threat actors are operationalizing AI to scale sophisticated multi-stage attacks against enterprise software.",
-      "action": "Audit internet-facing print servers and apply all available hardening recommendations or vendor advisories immediately.",
+      "id": "4e575f5009fe",
+      "headline": "Google Discovers Year-Old Backdoor in Debian Anacron Packages",
+      "why": "Security researchers uncovered a malicious backdoor planted a year ago within Debian's Anacron packages, which affects multiple distributions including Ubuntu and Kali Linux. This flaw potentially allows unauthorized actors with limited system access to escalate privileges to root.",
+      "action": "Audit Linux infrastructure immediately to identify and patch vulnerable Anacron package versions.",
       "category": "Security",
       "sourceName": "BleepingComputer",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/",
       "cveId": null,
       "isKev": false
     }
