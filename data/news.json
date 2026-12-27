@@ -1,5 +1,22 @@
 [
   {
+    "id": "17112aa89346",
+    "headline": "CVE-2026-160176 (CVSS 10.0): A vulnerability was found in D-Link DCS-6501LH 3.03.02. This affects the function mydlink_...",
+    "category": "Security",
+    "subTag": "Security Advisories · CVSS 10.0",
+    "cveId": "CVE-2026-160176",
+    "cvssScore": 10.0,
+    "cvssVersion": "v3.1",
+    "isKev": false,
+    "sourceName": "NIST NVD",
+    "sourceType": "Vendor",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-160176",
+    "severity": "Critical Patch",
+    "date": "2026-12-27",
+    "summary": "A vulnerability was found in D-Link DCS-6501LH 3.03.02. This affects the function mydlink_set_hostname of the component aoni_ipc. Performing a manipulation results in os command injection. It is possible to initiate the attack remotely. The exploit has been made public and could be used.",
+    "takeaway": "Verify exposure for CVE-2026-160176 (CVSS 10.0) and apply vendor patches immediately."
+  },
+  {
     "id": "b89160568740",
     "headline": "Build in the cloud, ship behind the air gap: Cloud-speed DevX with GDC Sandbox",
     "category": "Cloud",
@@ -1807,23 +1824,6 @@
     "takeaway": "Verify exposure for CVE-2026-158339 (CVSS 9.1) and apply vendor patches immediately."
   },
   {
-    "id": "c543daf6675b",
-    "headline": "CVE-2026-144413 (CVSS 9.1): The WooCommerce Multiple Email Recipients plugin for WordPress is vulnerable to Privilege...",
-    "category": "Security",
-    "subTag": "Security Advisories · CVSS 9.1",
-    "cveId": "CVE-2026-144413",
-    "cvssScore": 9.1,
-    "cvssVersion": "v3.1",
-    "isKev": false,
-    "sourceName": "NIST NVD",
-    "sourceType": "Vendor",
-    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-144413",
-    "severity": "Critical Patch",
-    "date": "2026-12-23",
-    "summary": "The WooCommerce Multiple Email Recipients plugin for WordPress is vulnerable to Privilege Escalation via Account Takeover in all versions up to, and including, 1.2.16 This is due to the `add_multiple_email_recipients()` function falling back to reading the `_wmep_email_2` parameter directly from `$_REQUEST` — without any capability check ",
-    "takeaway": "Verify exposure for CVE-2026-144413 (CVSS 9.1) and apply vendor patches immediately."
-  },
-  {
     "id": "8d1fb12c3d52",
     "headline": "CVE-2026-156441 (CVSS 9.1): Quantum CatDV Server before 10.8.1 does not properly restrict creation of user accounts. A...",
     "category": "Security",
@@ -1873,6 +1873,23 @@
     "date": "2026-12-23",
     "summary": "Movable Type contains an observable discrepancy vulnerability, which may allow a remote unauthenticated attacker to obtain sensitive information. Listed in CISA KEV (due 2026-12-26).",
     "takeaway": "Verify exposure for CVE-2026-144980 (CVSS 8.7) and apply vendor patches immediately."
+  },
+  {
+    "id": "c543daf6675b",
+    "headline": "CVE-2026-144413 (CVSS 9.1): The WooCommerce Multiple Email Recipients plugin for WordPress is vulnerable to Privilege...",
+    "category": "Security",
+    "subTag": "Security Advisories · CVSS 9.1",
+    "cveId": "CVE-2026-144413",
+    "cvssScore": 9.1,
+    "cvssVersion": "v3.1",
+    "isKev": false,
+    "sourceName": "NIST NVD",
+    "sourceType": "Vendor",
+    "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-144413",
+    "severity": "Critical Patch",
+    "date": "2026-12-23",
+    "summary": "The WooCommerce Multiple Email Recipients plugin for WordPress is vulnerable to Privilege Escalation via Account Takeover in all versions up to, and including, 1.2.16 This is due to the `add_multiple_email_recipients()` function falling back to reading the `_wmep_email_2` parameter directly from `$_REQUEST` — without any capability check ",
+    "takeaway": "Verify exposure for CVE-2026-144413 (CVSS 9.1) and apply vendor patches immediately."
   },
   {
     "id": "6d863b46baa4",
