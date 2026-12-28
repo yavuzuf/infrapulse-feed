@@ -1,49 +1,49 @@
 {
-  "generatedAt": "2026-12-28T06:54:32Z",
+  "generatedAt": "2026-12-28T22:41:16Z",
   "model": "gemini-3.5-flash-lite",
-  "inputHash": "e5972daec0783a27",
+  "inputHash": "f44597a3dbad16b9",
   "items": [
     {
-      "id": "e34c4c94095b",
-      "headline": "Authentication Bypass Vulnerability in sshpiper",
-      "why": "CVE-2026-160651 is a CVSS 10.0 vulnerability in sshpiper before 1.6.4 that enables unauthenticated remote attackers to log in with any password via Kubernetes and yaml plugins.",
-      "action": "Upgrade sshpiper to version 1.6.4 or later immediately to patch the authentication bypass.",
-      "category": "Containers",
-      "sourceName": "NIST NVD",
-      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-160651",
-      "cveId": "CVE-2026-160651",
-      "isKev": false
+      "id": "669f0e634fb8",
+      "headline": "SonicWall SMA 1000 Series Authentication Bypass",
+      "why": "An actively exploited authentication bypass vulnerability in the management console REST API of SonicWall SMA 1000 Series appliances allows remote, unauthenticated attackers to read and modify sensitive security configurations.",
+      "action": "Immediately apply available vendor patches or restrict management interface access to mitigate active exploitation.",
+      "category": "Hardware",
+      "sourceName": "NIST NVD + CISA KEV",
+      "sourceUrl": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
+      "cveId": "CVE-2026-152654",
+      "isKev": true
     },
     {
-      "id": "1893c35a45f3",
-      "headline": "HaloPSA Platform Taken Offline Due to No-Login Exploit",
-      "why": "A published exploit chain with working proof-of-concept code allows attackers to execute code on HaloPSA servers without signing in, forcing the platform offline.",
-      "action": "Verify remediation status with Halo and ensure hosted or on-premise instances are fully patched before bringing services back online.",
-      "category": "Security",
-      "sourceName": "The Hacker News",
-      "sourceUrl": "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html",
-      "cveId": null,
-      "isKev": false
-    },
-    {
-      "id": "9d84654ce52d",
-      "headline": "Mistral AI Vibe Sandboxes Breached",
-      "why": "An unauthorized intruder accessed a limited number of Vibe sandboxes in early November, leaving customer code and secrets exposure unresolved for affected users.",
-      "action": "Review environment logs for unauthorized access and rotate any secrets or code credentials that may have been exposed in affected sandboxes.",
-      "category": "Security",
-      "sourceName": "The Hacker News",
-      "sourceUrl": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
-      "cveId": null,
-      "isKev": false
-    },
-    {
-      "id": "23475db61b38",
-      "headline": "Coinbase Confirms Christmas Day Crypto Exploit",
-      "why": "Threat actors exploited a deposit processing bug on Christmas Day to steal over $80 million in corporate funds from Coinbase.",
-      "action": "Review internal deposit and transaction processing logic to prevent similar bypass vectors in financial platforms.",
+      "id": "42bde48af487",
+      "headline": "HaloPSA Urges Offline Transition Amid Zero-Day Attacks",
+      "why": "Unpatched, self-hosted HaloPSA platforms used by IT service providers are actively targeted by hackers exploiting a critical zero-day vulnerability.",
+      "action": "Take self-hosted HaloPSA platforms offline immediately until security updates are applied.",
       "category": "Security",
       "sourceName": "BleepingComputer",
-      "sourceUrl": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+      "cveId": null,
+      "isKev": false
+    },
+    {
+      "id": "3893f2561430",
+      "headline": "Mistral AI Discloses Security Breach in Vibe Sandboxes",
+      "why": "Attackers gained unauthorized access to Mistral AI's temporary cloud workspaces in early November, potentially exposing customer code and secrets.",
+      "action": "Notify affected users and mandate immediate credential rotation across impacted systems.",
+      "category": "Security",
+      "sourceName": "BleepingComputer",
+      "sourceUrl": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+      "cveId": null,
+      "isKev": false
+    },
+    {
+      "id": "325c2a80f0a4",
+      "headline": "Malicious AdalFlow Python Library Releases on PyPI",
+      "why": "Threat actors published nine backdoored versions of the AdalFlow Python library containing a credential stealer capable of surviving uninstallation.",
+      "action": "Audit internal repositories and immediately remove any compromised versions of the AdalFlow library.",
+      "category": "Security",
+      "sourceName": "The Hacker News",
+      "sourceUrl": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html",
       "cveId": null,
       "isKev": false
     }
